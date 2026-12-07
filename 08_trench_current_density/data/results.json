@@ -1,0 +1,253 @@
+{
+  "Cox_F_per_cm2": 6.906266493984e-08,
+  "gamma_V_sqrt": 2.4020779366319847,
+  "phiF_V": 1.4933996388950341,
+  "VFB_V": -2.6681394285062305,
+  "MOS_VT_V": 4.470017140431706,
+  "JFET_Vbi_V": 3.0046080165688624,
+  "JFET_VP_V": 9.323654705389659,
+  "JFET_VT_V": -6.319046688820796,
+  "common_drift_conductivity_S_per_cm": 1.15356717648,
+  "equal_current": [
+    {
+      "device": "MOSFET",
+      "VGS_V": 15,
+      "JD_A_per_cm2": 249.99999999999997,
+      "sheet_K_A_per_cm": 0.12499999999999999,
+      "Vch_V": 0.4455349781577617,
+      "Raccess_drift_mohm_cm2": 2.1204292043840542,
+      "Rsubstrate_mohm_cm2": 0.30000000000000004,
+      "Vaccess_drift_V": 0.5301073010960136,
+      "Vsubstrate_V": 0.075,
+      "VDS_V": 1.0506422792537753,
+      "outlet_width_um": 0.06,
+      "peak_0.25um": {
+        "x_um": -0.5475,
+        "Jz_A_per_cm2": 1039.3997650330123,
+        "Jx_at_Jz_peak_A_per_cm2": -130.50007866799731,
+        "magnitude_at_Jz_peak_A_per_cm2": 1047.5600899628787,
+        "peak_magnitude_x_um": -0.5925,
+        "peak_magnitude_A_per_cm2": 1055.0363489930394,
+        "first_three_harmonics_at_Jz_peak_A_per_cm2": [
+          318.18040309836454,
+          171.09757006715355,
+          104.70277760058342
+        ],
+        "higher_harmonics_at_Jz_peak_A_per_cm2": 195.41901426691052,
+        "Jz_corresponding_transport_gradient_V_per_cm": 901.0309813119347,
+        "Jz_peak_over_JD": 4.15759906013205
+      },
+      "peak_1.5um": {
+        "x_um": -0.39000000000000024,
+        "Jz_A_per_cm2": 326.76967296925,
+        "Jx_at_Jz_peak_A_per_cm2": -1.7022512019584253,
+        "magnitude_at_Jz_peak_A_per_cm2": 326.77410673366575,
+        "peak_magnitude_x_um": -0.3950000000000001,
+        "peak_magnitude_A_per_cm2": 326.77563547427036,
+        "first_three_harmonics_at_Jz_peak_A_per_cm2": [
+          68.02402231384374,
+          7.767315079699205,
+          0.8608239791613718
+        ],
+        "higher_harmonics_at_Jz_peak_A_per_cm2": 0.11751159654571411,
+        "Jz_corresponding_transport_gradient_V_per_cm": 283.26887209668746,
+        "Jz_peak_over_JD": 1.307078691877
+      },
+      "MOS_exit_sheet_density_per_cm2": 4218126093713.9204
+    },
+    {
+      "device": "JFET",
+      "VGS_V": 0,
+      "JD_A_per_cm2": 250.00000000000003,
+      "sheet_K_A_per_cm": 0.12500000000000003,
+      "Vch_V": 0.08675361629641186,
+      "Raccess_drift_mohm_cm2": 1.3506311839456087,
+      "Rsubstrate_mohm_cm2": 0.30000000000000004,
+      "Vaccess_drift_V": 0.3376577959864022,
+      "Vsubstrate_V": 0.07500000000000001,
+      "VDS_V": 0.4994114122828141,
+      "outlet_width_um": 0.5938611503812548,
+      "peak_0.25um": {
+        "x_um": 0.0,
+        "Jz_A_per_cm2": 772.4361706052229,
+        "Jx_at_Jz_peak_A_per_cm2": 6.77245598830985e-14,
+        "magnitude_at_Jz_peak_A_per_cm2": 772.4361706052229,
+        "peak_magnitude_x_um": 0.0,
+        "peak_magnitude_A_per_cm2": 772.4361706052229,
+        "first_three_harmonics_at_Jz_peak_A_per_cm2": [
+          322.3023288523194,
+          156.04310918000198,
+          47.01749308181207
+        ],
+        "higher_harmonics_at_Jz_peak_A_per_cm2": -2.9267605089102586,
+        "Jz_corresponding_transport_gradient_V_per_cm": 669.606578926975,
+        "Jz_peak_over_JD": 3.089744682420891
+      },
+      "peak_1.5um": {
+        "x_um": 0.0,
+        "Jz_A_per_cm2": 324.1594711191262,
+        "Jx_at_Jz_peak_A_per_cm2": 4.247961074929707e-15,
+        "magnitude_at_Jz_peak_A_per_cm2": 324.1594711191262,
+        "peak_magnitude_x_um": 0.0,
+        "peak_magnitude_A_per_cm2": 324.1594711191262,
+        "first_three_harmonics_at_Jz_peak_A_per_cm2": [
+          67.00007157890597,
+          6.743234165729495,
+          0.4223718234378574
+        ],
+        "higher_harmonics_at_Jz_peak_A_per_cm2": -0.006206448947161118,
+        "Jz_corresponding_transport_gradient_V_per_cm": 281.00615007811496,
+        "Jz_peak_over_JD": 1.2966378844765045
+      },
+      "JFET_source_core_width_um": 0.6052530757710223,
+      "JFET_source_core_Jz_A_per_cm2": 2065.2517930745666,
+      "JFET_exit_core_Jz_A_per_cm2": 2104.8691250429647
+    }
+  ],
+  "equal_voltage": [
+    {
+      "device": "MOSFET",
+      "VGS_V": 15,
+      "JD_A_per_cm2": 119.94295446999095,
+      "sheet_K_A_per_cm": 0.05997147723499548,
+      "Vch_V": 0.20968657014072706,
+      "Raccess_drift_mohm_cm2": 2.1204292043840542,
+      "Rsubstrate_mohm_cm2": 0.30000000000000004,
+      "Vaccess_drift_V": 0.2543305435182758,
+      "Vsubstrate_V": 0.03598288634099729,
+      "VDS_V": 0.5000000000000001,
+      "outlet_width_um": 0.06,
+      "peak_0.25um": {
+        "x_um": -0.5475,
+        "Jz_A_per_cm2": 498.67471477389563,
+        "Jx_at_Jz_peak_A_per_cm2": -62.61025997602337,
+        "magnitude_at_Jz_peak_A_per_cm2": 502.58980869998885,
+        "peak_magnitude_x_um": -0.5925,
+        "peak_magnitude_A_per_cm2": 506.17670708583046,
+        "first_three_harmonics_at_Jz_peak_A_per_cm2": [
+          152.65399040828206,
+          82.08779222596274,
+          50.233441946513466
+        ],
+        "higher_harmonics_at_Jz_peak_A_per_cm2": 93.75653572314626,
+        "Jz_corresponding_transport_gradient_V_per_cm": 432.28927187019474,
+        "Jz_peak_over_JD": 4.15759906013205
+      },
+      "peak_1.5um": {
+        "x_um": -0.39000000000000024,
+        "Jz_A_per_cm2": 156.77488002849836,
+        "Jx_at_Jz_peak_A_per_cm2": -0.8166921536519473,
+        "magnitude_at_Jz_peak_A_per_cm2": 156.77700722371213,
+        "peak_magnitude_x_um": -0.3950000000000001,
+        "peak_magnitude_A_per_cm2": 156.7777406703711,
+        "first_three_harmonics_at_Jz_peak_A_per_cm2": [
+          32.63600884502004,
+          3.7265388758337448,
+          0.4129990853569155
+        ],
+        "higher_harmonics_at_Jz_peak_A_per_cm2": 0.05637875229671414,
+        "Jz_corresponding_transport_gradient_V_per_cm": 135.9044217146347,
+        "Jz_peak_over_JD": 1.307078691877
+      },
+      "MOS_exit_sheet_density_per_cm2": 4386869103501.415
+    },
+    {
+      "device": "JFET",
+      "VGS_V": 0,
+      "JD_A_per_cm2": 250.29378219591533,
+      "sheet_K_A_per_cm": 0.12514689109795768,
+      "Vch_V": 0.08685653962332537,
+      "Raccess_drift_mohm_cm2": 1.3506341338247478,
+      "Rsubstrate_mohm_cm2": 0.30000000000000004,
+      "Vaccess_drift_V": 0.3380553257179002,
+      "Vsubstrate_V": 0.0750881346587746,
+      "VDS_V": 0.5000000000000002,
+      "outlet_width_um": 0.5938477307604499,
+      "peak_0.25um": {
+        "x_um": 0.0,
+        "Jz_A_per_cm2": 773.3460420869932,
+        "Jx_at_Jz_peak_A_per_cm2": 6.780397711019976e-14,
+        "magnitude_at_Jz_peak_A_per_cm2": 773.3460420869932,
+        "peak_magnitude_x_um": 0.0,
+        "peak_magnitude_A_per_cm2": 773.3460420869932,
+        "first_three_harmonics_at_Jz_peak_A_per_cm2": [
+          322.6812229663347,
+          156.22685688433953,
+          47.07323843025072
+        ],
+        "higher_harmonics_at_Jz_peak_A_per_cm2": -2.9290583898475058,
+        "Jz_corresponding_transport_gradient_V_per_cm": 670.3953249144837,
+        "Jz_peak_over_JD": 3.089753310298628
+      },
+      "peak_1.5um": {
+        "x_um": 0.0,
+        "Jz_A_per_cm2": 324.5404526137334,
+        "Jx_at_Jz_peak_A_per_cm2": 4.2529423334917094e-15,
+        "magnitude_at_Jz_peak_A_per_cm2": 324.5404526137334,
+        "peak_magnitude_x_um": 0.0,
+        "peak_magnitude_A_per_cm2": 324.5404526137334,
+        "first_three_harmonics_at_Jz_peak_A_per_cm2": [
+          67.07883592680953,
+          6.751174624005894,
+          0.4228726001259561
+        ],
+        "higher_harmonics_at_Jz_peak_A_per_cm2": -0.006212733123312421,
+        "Jz_corresponding_transport_gradient_V_per_cm": 281.33641389141945,
+        "Jz_peak_over_JD": 1.2966380937090245
+      },
+      "JFET_source_core_width_um": 0.6052530757710223,
+      "JFET_source_core_Jz_A_per_cm2": 2067.678729902116,
+      "JFET_exit_core_Jz_A_per_cm2": 2107.390238533053
+    }
+  ],
+  "finite_volume_verification": [
+    {
+      "device": "MOSFET",
+      "mesh_nm": 25.0,
+      "fv_Raccess_drift_mohm_cm2": 2.1322165999857465,
+      "R_difference_pct": 0.5558966824886769,
+      "worst_cut_RMS_difference_A_per_cm2": 1.3667121970888374
+    },
+    {
+      "device": "JFET",
+      "mesh_nm": 25.0,
+      "fv_Raccess_drift_mohm_cm2": 1.3512639415685614,
+      "R_difference_pct": 0.04684903106593197,
+      "worst_cut_RMS_difference_A_per_cm2": 0.757818436974213
+    },
+    {
+      "device": "MOSFET",
+      "mesh_nm": 12.5,
+      "fv_Raccess_drift_mohm_cm2": 2.1241278797864576,
+      "R_difference_pct": 0.17443050655763237,
+      "worst_cut_RMS_difference_A_per_cm2": 0.536837187621072
+    },
+    {
+      "device": "JFET",
+      "mesh_nm": 12.5,
+      "fv_Raccess_drift_mohm_cm2": 1.3507885354758782,
+      "R_difference_pct": 0.011650221921422066,
+      "worst_cut_RMS_difference_A_per_cm2": 0.2853163594554034
+    }
+  ],
+  "MOS_outlet_sweep_width_nm_Rad_JD_and_peak_at_fixed_VDS": [
+    [
+      30,
+      2.311462953426772,
+      114.72185906242152,
+      477.2174885671149
+    ],
+    [
+      60,
+      2.1204292043840542,
+      119.94295446999095,
+      498.67471477389563
+    ],
+    [
+      120,
+      1.9300688227299776,
+      125.63679715621491,
+      521.2518505827281
+    ]
+  ]
+}

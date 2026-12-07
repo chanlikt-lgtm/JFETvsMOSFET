@@ -1,0 +1,275 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[top=19mm,bottom=19mm,left=18mm,right=18mm,headheight=14pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,tabularx,array,xcolor,fancyhdr,microtype}
+\usepackage{hyperref}
+\definecolor{Navy}{HTML}{192A36}
+\definecolor{Blue}{HTML}{175788}
+\definecolor{Grey}{HTML}{536675}
+\definecolor{Soft}{HTML}{EAF3F7}
+\hypersetup{colorlinks=true,linkcolor=Blue,citecolor=Blue,urlcolor=Blue,
+  pdftitle={First-principles current density in matched 4H-SiC trench cells},
+  pdfsubject={Charge control, terminal bias and two-dimensional current density}}
+\graphicspath{{figures/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}}
+\renewcommand{\arraystretch}{1.16}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\textcolor{Blue}{4H-SiC \enspace / \enspace TRENCH TRANSISTORS}}
+\fancyhead[R]{\sffamily\small\textcolor{Grey}{Current-density derivation}}
+\fancyfoot[L]{\sffamily\small\textcolor{Grey}{Matched cells \enspace $\cdot$ \enspace Forward conduction}}
+\fancyfoot[R]{\sffamily\small\textcolor{Navy}{\thepage}}
+\newcommand{\um}{\,\mu\mathrm{m}}
+\newcommand{\ccd}{\,\mathrm{A/cm^2}}
+\newcommand{\moc}{\,\mathrm{m}\Omega\!\cdot\!\mathrm{cm}^2}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\sect}[1]{\section[#1]{\sffamily\color{Navy}#1}}
+\newcommand{\stripe}[1]{\begingroup\setlength{\fboxsep}{10pt}
+  \colorbox{Soft}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup}
+\newcommand{\widefigure}[3]{\begin{minipage}{\linewidth}
+  \centering\includegraphics[width=\linewidth]{#1}
+  \par\vspace{3pt}\refstepcounter{figure}\label{#3}
+  \raggedright\small\textbf{Figure \thefigure.} #2
+  \end{minipage}\par}
+\begin{document}
+{\sffamily\large\bfseries\textcolor{Blue}{ON-STATE TRANSPORT AT \(25^\circ\mathrm C\)}}\par
+{\sffamily\LARGE\bfseries\textcolor{Navy}{First-principles current density\\in matched SiC trench cells}}\par
+{\sffamily\large\textcolor{Grey}{From Poisson and drift--diffusion to the vertical current peaks}}\par
+\vspace{4pt}
+\stripe{The original 2D maps prescribe the pitch-averaged density at \(250\ccd\). The equations below reproduce the
+peak vertical densities of \(1039.4\ccd\) and \(772.4\ccd\) for the MOSFET and JFET, respectively, at \(0.25\um\) into
+the drift layer. Closing the same model at \(V_{DS}=0.500\) V gives average densities of \(119.94\ccd\) for the MOSFET
+and \(250.29\ccd\) for the JFET.}
+
+\section*{\sffamily\color{Navy}Nomenclatures}
+{\small
+\begin{tabularx}{\linewidth}{@{}p{0.24\linewidth}Y p{0.21\linewidth}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Units}\\
+\midrule
+\(x,z,\zeta,s\) & Transverse position, depth from source, depth into access and depth into drift & cm, plotted in \(\mu\)m\\
+\(p,W,L_c,L_a,t_d\) & Cell pitch, mesa width, channel length, access length and drift thickness & cm\\
+\(q,U_T,\epsilon_s,\epsilon_o\) & Elementary charge, thermal voltage and permittivities of SiC and oxide & C, V, F/cm\\
+\(u,v,h,\psi\) & Electron quasi-Fermi voltage, channel exit value, remaining drain-side voltage and electrostatic potential & V\\
+\(J_D,\mathbf j,K\) & Pitch-averaged forward current density, charge-weighted electron flux vector and current per stripe length & A/cm\(^2\), A/cm\(^2\), A/cm\\
+\(N_A,N_G,N_J,N_D\) & MOS body acceptors, JFET gate acceptors, JFET channel donors and common drift donors & cm\(^{-3}\)\\
+\(\mu_I,\mu_J,\mu_d\) & MOS inversion, JFET neutral-core and drift mobilities & cm\(^2\)/(V\,s)\\
+\(C_{\rm ox},Q_i,V_{\rm FB},V_T\) & Oxide capacitance density, inversion charge and flat-band and threshold voltages & F/cm\(^2\), C/cm\(^2\), V\\
+\(d_n,d_p,w(u),\delta\) & Junction depletion widths, neutral channel width and effective MOS outlet width & cm\\
+\(\sigma_d,\rho_d,R_{\rm AD},R_{\rm sub}\) & Conductivity, resistivity, access/drift and substrate area resistances & S/cm, \(\Omega\,\mathrm{cm}\), \(\Omega\,\mathrm{cm^2}\)\\
+\bottomrule
+\end{tabularx}}
+
+\section*{\sffamily\color{Navy}Inputs reused from the matched-cell model}
+{\small
+\begin{tabularx}{\linewidth}{@{}p{0.24\linewidth}Y@{}}
+\toprule
+\textbf{Region} & \textbf{Dimensions and transport inputs}\\
+\midrule
+Common geometry & \(p=5.0\um\), \(W=1.4\um\), \(L_c=1.0\um\), \(L_a=0.30\um\) and \(t_d=12\um\).
+Source cap \(0.20\um\), drift starts at \(z=1.50\um\), substrate \(150\um\).\\
+Shared material & \(T=298.15\) K, \(\epsilon_s=9.7\epsilon_0\), \(\epsilon_o=3.9\epsilon_0\),
+\(N_D=8.0\times10^{15}\,\mathrm{cm^{-3}}\), \(\mu_d=900\,\mathrm{cm^2/(V\,s)}\), substrate resistivity \(0.020\,\Omega\,\mathrm{cm}\).\\
+MOSFET \(V_{GS}=15\) V & One active inversion wall, oxide \(50\) nm, \(N_A=10^{17}\,\mathrm{cm^{-3}}\),
+\(\mu_I=40\,\mathrm{cm^2/(V\,s)}\), \(V_{\rm FB}=-2.668\) V. The effective outlet width is \(\delta=60\) nm.\\
+JFET \(V_{GS}=0\) V & Abrupt junctions on two sides with \(N_G=10^{18}\) and \(N_J=2\times10^{16}\,\mathrm{cm^{-3}}\).
+\(\mu_J=750\,\mathrm{cm^2/(V\,s)}\).\\
+\bottomrule
+\end{tabularx}}
+
+Intrinsic statistics use the same \(E_g=3.26\) eV,
+\(N_C=1.66\times10^{19}\,\mathrm{cm^{-3}}\), and \(N_V=2.50\times10^{19}\,\mathrm{cm^{-3}}\) as the
+companion analysis \cite{matched}. These give \(n_i=\sqrt{N_CN_V}\exp[-E_g/(2k_BT)]\). All dopant densities in the charge-control equations are treated as ionized. These are low-field, isothermal transport inputs. The outlet shape used in the original 2D maps \cite{map} is retained here.
+
+\clearpage
+\sect{From charge and quasi-Fermi voltage to mean current}
+In steady unipolar conduction, the electrostatics and carrier flow are governed by
+\begin{equation}
+ -\nabla\cdot(\epsilon\nabla\psi)=q(p_h-n+N_D^+-N_A^-),\qquad
+ \mathbf J_n=-q\mu n\nabla\psi+qD_n\nabla n,\qquad
+ \nabla\cdot\mathbf J_n=0 .
+\end{equation}
+Here \(p_h\) is the hole density. Write \(E_{Fn}=E_{F0}-qu\) and \(E_C=E_{C0}-q\psi\).
+The Boltzmann expression \(n=N_C\exp[(E_{Fn}-E_C)/(k_BT)]\) gives
+\(\nabla n=n(\nabla\psi-\nabla u)/U_T\), where \(U_T=k_BT/q\). With \(D_n=\mu U_T\), drift and diffusion combine as
+\begin{equation}
+ \boxed{\mathbf j=-\mathbf J_n=q\mu n\nabla u,\qquad
+ K=\int_{\rm period}j_z\,dx=pJ_D.}
+ \label{eq:dd}
+\end{equation}
+The vector \(\mathbf j\) follows electron motion toward \(+z\). Conventional electron current has the opposite vector sign.
+The source is the reference \(u=0\). Integrating continuity over a periodic strip gives the same \(K\) at every depth.
+
+\paragraph{MOSFET.}
+For the body transverse coordinate \(\xi\), integrate \(\psi''=qN_A/\epsilon_s\) from the zero-field neutral edge.
+The depletion voltage and charge obey \(\psi_s=qN_A x_d^2/(2\epsilon_s)\) and \(Q_d=-qN_Ax_d\).
+The inversion condition \(n_s\simeq N_A\) gives \(\psi_s\simeq b+u\), where \(b=2U_T\ln(N_A/n_i)\).
+With \(C_{\rm ox}=\epsilon_o/t_{\rm ox}\), Gauss's law implies
+\[
+ V_G=V_{\rm FB}+\psi_s-(Q_d+Q_i)/C_{\rm ox},\qquad
+ |Q_i(u)|=C_{\rm ox}\,[V_G-V_{\rm FB}-b-u-\gamma\sqrt{b+u}],
+ \qquad \gamma=\frac{\sqrt{2\epsilon_s qN_A}}{C_{\rm ox}} .
+\]
+With the zero fixed oxide charge assumed here, \(V_{\rm FB}=(\Phi_m-\Phi_s)/q\).
+The semiconductor work function satisfies \(\Phi_s=\chi+(E_C-E_i)+q\,b/2\), with
+\(E_C-E_i=E_g/2+(k_BT/2)\ln(N_C/N_V)\). Using gate work function \(4.15\) eV and
+SiC electron affinity \(3.70\) eV gives the flat-band voltage in the input table.
+
+In the open channel, integrate Eq.~\eqref{eq:dd} across the inversion sheet and then along \(z\).
+With \(v=u(L_c)\) measured from the source end of the gated path,
+\begin{equation}
+ J_{D,M}(v)=\frac{\mu_I C_{\rm ox}}{pL_c}
+  \left[(V_G-V_{\rm FB}-b)v-\frac{v^2}{2}
+   -\frac{2\gamma}{3}\big((b+v)^{3/2}-b^{3/2}\big)\right].
+ \label{eq:mos}
+\end{equation}
+The expression follows from \(K=\mu_I|Q_i(u)|\,du/dz\) on one active wall.
+The inputs give \(C_{\rm ox}=6.9063\times10^{-8}\,\mathrm{F/cm^2}\), \(\gamma=2.4021\,\mathrm{V}^{1/2}\),
+\(V_T=V_{\rm FB}+b+\gamma\sqrt b=4.4700\) V, and an inlet inversion density of \(4.54\times10^{12}\,\mathrm{cm^{-2}}\) at \(V_G=15\) V.
+
+\paragraph{JFET.}
+On one side, integrate Poisson across depletion with zero field at the two neutral edges.
+Field continuity gives \(N_Gd_p=N_Jd_n\). The area under the triangular field is
+\(V_{\rm bi}+u-V_G=q(N_Gd_p^2+N_Jd_n^2)/(2\epsilon_s)\).
+With \(a=W/2\), \(B=V_{\rm bi}-V_G\), and \(V_P=qN_Ja^2(1+N_J/N_G)/(2\epsilon_s)\),
+the two junctions leave \(w(u)=W[1-\sqrt{(B+u)/V_P}]\).
+Replacing the sheet by a slab of width \(w(u)\) and density \(N_J\) gives
+\(K=q\mu_JN_Jw(u)\,du/dz\). Integration then yields
+\begin{equation}
+ J_{D,J}(v)=\frac{q\mu_JN_JW}{pL_c}
+ \left[v-\frac{2}{3\sqrt{V_P}}\big((B+v)^{3/2}-B^{3/2}\big)\right].
+ \label{eq:jfet}
+\end{equation}
+The built-in potential \(V_{\rm bi}=U_T\ln(N_GN_J/n_i^2)=3.0046\) V and \(V_P=9.3237\) V
+give a zero-gate source width of \(0.60525\um\). At \(J_D=250\ccd\), Eq.~\eqref{eq:jfet}
+gives \(v=0.086754\) V and \(w(v)=0.59386\um\).
+Since \(K=0.1250\) A/cm, the exit core has \(j_z=K/w(v)=2104.9\ccd\).
+This is a local channel value upstream of the drift cut.
+For the MOSFET, Eq.~\eqref{eq:mos} gives \(v=0.445535\) V and \(4.22\times10^{12}\,\mathrm{cm^{-2}}\) inversion electron sheet density
+at the exit. Its sheet formulation provides \(K\) in A/cm. A resolved transverse carrier profile is needed for a volumetric MOS-channel value.
+
+\clearpage
+\sect{From the channel exit to the local 2D density}
+The access and drift regions have \(\sigma_d=q\mu_dN_D=1.15357\,\mathrm{S/cm}\).
+Let \(h\) decrease in the direction of electron motion and take \(h=0\) at the drift bottom. Then
+\(\nabla^2h=0\) and \(\mathbf j=-\sigma_d\nabla h\).
+The access walls are insulating. At the access inlet \(j_z=f(x)\). The drift sides are periodic and its top is insulating outside the mesa.
+Across the mesa aperture, \(h\) and the downward flux \(g(x)\) are continuous.
+
+\paragraph{Channel-to-access profiles.}
+With \(x\) measured from the mesa center, the profiles used in the 2D map are
+\[
+ f_M(x)=\frac{K}{\delta}\big[1+\cos(\pi(x+W/2)/\delta)\big]
+ \quad(-W/2\leq x\leq-W/2+\delta),\qquad
+ f_J(x)=\frac{K}{w(v)}\quad(|x|\leq w(v)/2).
+\]
+Each vanishes elsewhere and integrates to \(K\). The model uses separate inputs for oxide thickness and effective outlet width.
+The 60 nm width is a modeling choice for the current leaving an ideal MOS sheet.
+
+\paragraph{Analytic modes and interface matching.}
+On the access width \(W\) use ortho\-normal modes \(\phi_0=1\),
+\(\phi_m=\sqrt2\cos[k_m(x+W/2)]\) with \(k_m=m\pi/W\) and \(m\geq1\).
+Project \(f_m=\langle f\phi_m\rangle_W\) and \(g_m=\langle g\phi_m\rangle_W\) in the mesa-average inner product.
+Each potential mode \(H_m''-k_m^2H_m=0\), with specified normal flux at both ends, has the solution
+\[
+ H_m(\zeta)=\rho_d
+  \frac{f_m\cosh[k_m(L_a-\zeta)]-g_m\cosh(k_m\zeta)}{k_m\sinh(k_mL_a)},
+ \qquad \rho_d=\sigma_d^{-1},\qquad f_0=g_0=K/W.
+\]
+The zero-mode slope is \(-\rho_d g_0\).
+For the periodic drift modes \(\psi_\nu=\sqrt2\cos(\beta_\nu x)\) or \(\sqrt2\sin(\beta_\nu x)\) with
+\(\beta_\nu=2\pi n/p\), define \(C_{\nu m}=\langle\psi_\nu\phi_m\rangle_W\).
+The flux coefficients in the full period are \(F_\nu=(W/p)\sum_m C_{\nu m}g_m\).
+The top flux and drift-bottom equipotential give
+\[
+ h_D(x,s)=\rho_d\left[J_D(t_d-s)+
+ \sum_\nu F_\nu\psi_\nu(x)
+      \frac{\sinh[\beta_\nu(t_d-s)]}{\beta_\nu\cosh(\beta_\nu t_d)}\right].
+\]
+Equate \(H_m(L_a)\) to the projection of \(h_D(x,0)\), and multiply by \(1/\rho_d\).
+For \(m\geq 1\), the result is
+\[
+ \sum_{\ell\geq1}\left[D_{m\ell}+\frac{\coth(k_mL_a)}{k_m}\delta_{m\ell}\right]g_\ell
+ =\frac{\operatorname{csch}(k_mL_a)}{k_m}f_m-D_{m0}g_0,\qquad
+ D_{m\ell}=\frac Wp\sum_\nu C_{\nu m}C_{\nu\ell}\frac{\tanh(\beta_\nu t_d)}{\beta_\nu}.
+\]
+The mean potential matches separately. The positive access diagonal and nonnegative Gram form \(D\) give a unique truncated modal solution. Differentiation gives the two-dimensional current
+\begin{align}
+ j_z(x,s)&=J_D+\sum_\nu F_\nu\psi_\nu(x)\frac{\cosh[\beta_\nu(t_d-s)]}{\cosh(\beta_\nu t_d)},\label{eq:jz}\\
+ j_x(x,s)&=-\sum_\nu\frac{F_\nu\psi_\nu'(x)}{\beta_\nu}
+                         \frac{\sinh[\beta_\nu(t_d-s)]}{\cosh(\beta_\nu t_d)}.\label{eq:jx}
+\end{align}
+Each nonconstant term of \(j_z\) averages to zero over the pitch. At \(s=0.25\um\) and the location of each vertical peak,
+the contributions of consecutive harmonic orders are as follows, in A/cm\(^2\).
+
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+\textbf{Cell and peak location} & \textbf{Mean} & \(n=1\) & \(n=2\) & \(n=3\) & \(n\geq4\) & \textbf{Sum}\\
+\midrule
+MOSFET, \(x=-0.5475\um\) & 250.00 & 318.18 & 171.10 & 104.70 & 195.42 & 1039.40\\
+JFET, \(x=0\) & 250.00 & 322.30 & 156.04 & 47.02 & \(-2.93\) & 772.44\\
+\bottomrule
+\end{tabular*}}
+
+At these positions \(j_x=-130.5\ccd\) for the MOSFET and \(j_x=0\) for the symmetric JFET.
+The magnitudes there are \(1047.56\ccd\) and \(772.44\ccd\).
+Over the whole cut, the MOSFET's magnitude peaks at \(1055.04\ccd\) at \(x=-0.5925\um\).
+The previous reported numbers are the vertical component's peaks.
+
+\clearpage
+\sect{Set the drain voltage and solve for current}
+The maps solve the field after a current is specified. A drain-voltage calculation adds a scalar terminal condition.
+For the access plus drift, multiply \(\nabla\cdot(\sigma_d\nabla h)=0\) by \(h\) and integrate over the section.
+The aperture terms cancel, the insulated boundaries give zero, and the bottom potential is zero. The dissipated power
+per stripe length is \(\int \sigma_d|\nabla h|^2\,dx\,dz=\int f(x)h(x,0)\,dx\), with the second integral evaluated at the access inlet.
+Equate this to \(pJ_D^2R_{\rm AD}\). This gives the power-equivalent series drop,
+\begin{equation}
+ R_{\rm AD}(v)=\frac{\int f(x)h(x,0)\,dx}{pJ_D(v)^2},\qquad
+ \boxed{V_{DS}=v+J_D(v)\,[R_{\rm AD}(v)+R_{\rm sub}]},\qquad
+ R_{\rm sub}=\rho_{\rm sub}t_{\rm sub}.
+ \label{eq:terminal}
+\end{equation}
+The field scales linearly with amplitude for a fixed normalized flux shape. The MOS shape is held fixed and the JFET shape is
+recomputed from \(w(v)\). The power-equivalent condition is a one-voltage coupling of the channel to the distributed access.
+Pointwise channel-to-access voltage matching would require a spatial transport model in that transition.
+
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\textbf{Case and cell} & \(v\) (V) & \(J_D\) (A/cm\(^2\)) & \(V_{DS}\) (V) &
+\textbf{Peak \(j_z\) at \(0.25\um\)} & \textbf{Peak \(j_z\) at \(1.50\um\)}\\
+\midrule
+Equal \(J_D\), MOSFET & 0.44554 & 250.00 & 1.05064 & 1039.40 & 326.77\\
+Equal \(J_D\), JFET   & 0.08675 & 250.00 & 0.49941 & 772.44 & 324.16\\
+Equal \(V_{DS}\), MOSFET & 0.20969 & 119.94 & 0.50000 & 498.67 & 156.77\\
+Equal \(V_{DS}\), JFET   & 0.08686 & 250.29 & 0.50000 & 773.35 & 324.54\\
+\bottomrule
+\end{tabular*}}
+
+Peak entries are in \(\mathrm{A/cm^2}\). Cut depths are measured from the start of the drift region.
+
+At \(250\ccd\), \(R_{\rm AD}=2.1204\moc\) for the MOSFET and \(1.3506\moc\) for the JFET.
+The common \(R_{\rm sub}=0.3000\moc\). The respective \(V_{DS}\) values sum channel, access/drift and substrate drops of
+\(0.44553+0.53011+0.07500\) V and \(0.08675+0.33766+0.07500\) V.
+The earlier terminal I--V table used a uniform mesa injection and a shared access/drift drop \cite{matched}.
+The terminal estimates here use the distinct two-dimensional outlet profiles.
+
+\widefigure{equal_current_and_equal_voltage}{Vertical current density \(0.25\um\) into the drift at equal mean current and equal drain voltage.
+The markers indicate local maxima and the dotted lines indicate pitch averages.
+At equal voltage, the higher JFET throughput raises its absolute peak even though the MOSFET still has the higher peak-to-mean ratio.}{fig:compare}
+
+\paragraph{Verification and sensitivity.}
+Direct integration of the channel conductances reproduces Eqs.~\eqref{eq:mos} and \eqref{eq:jfet}. The computed drift flux averages to \(J_D\)
+and both cases give zero current at zero drain voltage. An independent 12.5 nm finite-volume discretization agrees to \(0.54\ccd\) RMS
+or better at the two cuts and to \(0.18\%\) in access/drift resistance. The analytical solution uses 232 nonconstant access orders and
+1000 cosine and sine orders in the drift. At 0.500 V, changing the MOS outlet width from 30 to 120 nm changes the predicted average
+from 114.7 to \(125.6\ccd\). The model contains no fit to device I--V curves.
+
+\begin{thebibliography}{2}
+\bibitem{matched} \emph{Equal-geometry 4H-SiC trench MOSFET and JFET}, companion matched-cell report, Secs.~1--5.
+\bibitem{map} \emph{2D current flow in matched SiC trench cells}, companion current-flow addendum, Figs.~1--2.
+\end{thebibliography}
+\end{document}

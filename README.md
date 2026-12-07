@@ -12,6 +12,7 @@ Reference: R. Wu et al., Microelectronics Reliability 126 (2021) 114271 (Fig. 8/
 | `05_IEEE_TED_rerun/` | Package B data + **mos_dt020 rerun from equilibrium** (1273.77 K, 0.88385 A/cm — matches lost original). `verification/` = analysis; `paper_figures/` = rebuilt manuscript figures. |
 | `06_comparison_report/` | LaTeX/PDF comparison report (copy; original stays in `Super Junction/`). |
 | `07_paper_pages/` | Rendered pages of the source paper. |
+| `08_trench_current_density/` | Low-bias isothermal trench-cell current density (250 A/cm² and 0.5 V cases), analytic + mode-matching model. `rerun/` reproduces the delivered data to ≤4e-8. |
 | `tools/` | `salvage_zip.py`, `report_figs.py`. |
 
 ## Rerunning DEVSIM cases
