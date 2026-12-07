@@ -1,0 +1,66 @@
+\newcommand{\OverviewResults}{%
+{\small
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Device & \shortstack{Fixed-window maximum\\(\unitJ)} & \shortstack{Window centre\\$(x,y)$ in \mic} &
+\shortstack{Drain current per area\\(\unitJ)} \\
+\midrule
+SiC MOSFET & $\e{4.26}{5}$ & $(2.95,0.010)$ & 1705 \\
+HV SiC JFET & $\e{2.50}{4}$ & $(1.60,3.80)$ & 1448 \\
+LV Si MOSFET & $\e{6.55}{4}$ & $(0.82,0.020)$ & 1448 \\
+\bottomrule
+\end{tabular}
+\end{center}
+}
+Window dimensions (lateral by depth) are $0.10\times0.02$, $0.10\times0.10$ and
+$0.10\times0.04\,\mic^2$ in the three panels. The cascode node is $V_X=0.398$ V,
+so the HV JFET has $V_{GS}=-0.398$ V. The MOS channel sheet current at $x=2.894\,\mic$
+is $0.852$ A/cm of stripe depth.}
+\newcommand{\CutResults}{%
+{\small
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Cut & Pairs above floor & Median $\log_{10}(J_{\rm mod}/J_{\rm paper})$ & Median pointwise ratio \\
+\midrule
+SiC MOSFET access & 73 & $-0.16$ & $0.70$ \\
+SiC JFET neck & 15 & $-0.07$ & $0.86$ \\
+LV Si MOSFET access & 61 & $+0.14$ & $1.38$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+}
+These are approximate comparisons with a simulated reference figure.
+The JFET design reproduces its central peak and steep lateral drop. The SiC MOS drift-side cut
+runs below the paper colors, and the LV Si bulk cut is generally higher.
+The MOS surface fixed-window peak exceeds the paper's highest labeled decade of $10^5\,\unitJ$.
+The compressed color scale and thin classical sheet limit absolute peak validation.}
+\newcommand{\AuditResults}{%
+{\small
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Yccc@{}}
+\toprule
+Check & SiC MOSFET & HV SiC JFET & LV Si MOSFET \\
+\midrule
+Electrical cells $(N_x,N_y)$ & $66\times76$ & $56\times91$ & $42\times45$ \\
+Max normalized terminal imbalance & \e{3.0}{-11} & \e{3.8}{-8} & \e{1.0}{-7} \\
+Relative lattice energy imbalance & \e{3.4}{-12} & \e{3.0}{-12} & \e{1.0}{-9} \\
+$\Delta j_D$ at $4\,\microsec$, step $0.20\to0.10\,\microsec$ & $+0.55\%$ & $+0.76\%$ & $+0.76\%$ \\
+$\Delta$ fixed-window $J$ at $4\,\microsec$, same step change & $+0.55\%$ & $+0.75\%$ & $+0.76\%$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+}
+The maximum relative cascode node mismatch through the pulse is \e{7.6}{-8}.
+The zero-bias terminal residual is below \e{7.1}{-8}\,\unitJ.
+The numerical Jacobian agrees with a centred directional difference to within \e{2.8}{-8}
+in relative infinity norm.
+\IfFileExists{mesh_results.tex}{\input{mesh_results.tex}}{}}
+\newcommand{\TransientResults}{%
+At $4\,\microsec$ the lattice maxima are $801\,\degC$ (SiC MOSFET),
+$566\,\degC$ (HV SiC JFET), and $27\,\degC$ (LV Si MOSFET).
+The current per area decreases by $62.9\%$ in the SiC MOSFET and $69.5\%$ in the cascode relative
+to the cold electrical step. Input energy per modeled die area is $3.82$, $3.67$ and
+$0.0074$ J/cm$^2$, respectively. Both current-limiting terms in \eqref{eq:closure} are
+temperature dependent, and cascode node feedback changes the p--n gate bias during the pulse.}

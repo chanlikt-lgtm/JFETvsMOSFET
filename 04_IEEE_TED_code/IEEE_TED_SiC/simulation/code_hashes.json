@@ -1,0 +1,11 @@
+{
+  "analyze_results.py": "dfaeb8920a34e2ad6f6e2a0f8082ebdeea2b0baf130a5e98e4052af3704a54fa",
+  "build_results_section.py": "caef477f22aa58d58d8dfe86aee0f23ca8fa0f6364859e0d9fa76495b5f149bd",
+  "jfet_dd.py": "94f37aac44b1cb248f6fcdc3c5301a825bb8e89d6428af051ecc79088a220480",
+  "mos2d_common.py": "bf972542f43e631dedf23b8d2b58244a3f39f4cefabc30265d5846ad7296aa06",
+  "plot_results.py": "eb08442a7bfa7a0b311548af4c31e46c83f676934f05af46ea7f9026486e0da0",
+  "run_electrothermal.py": "2224709b1f92a60972e6c0f3774ef4723b71e0a388ef76f5a32449dc4b8d5b0a",
+  "temperature_physics.py": "ebd64068d374585d0ac2fa6f739b436abfeadb2095fbd8bbb407e63812bc10bd",
+  "thermal_fem.py": "c6026d62fb45f920b45e313e05f2339f4ef4527f92f30a7885a76b8689a1e331",
+  "verify_thermal_diffusion.py": "174b253ac0271c8dbf55f313a4cb1a1b29a0667dcd628ff9b3a9adc810426509"
+}

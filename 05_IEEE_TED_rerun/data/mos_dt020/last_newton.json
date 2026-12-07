@@ -1,0 +1,60 @@
+{
+  "devices": [
+    {
+      "absolute_error": 41.996022167622264,
+      "name": "sic_mos_common",
+      "regions": [
+        {
+          "absolute_error": 0.0,
+          "equations": [],
+          "name": "air",
+          "relative_error": 0.0
+        },
+        {
+          "absolute_error": 1.5110142177531239e-18,
+          "equations": [
+            {
+              "absolute_error": 1.5110142177531239e-18,
+              "absolute_error_node": 278,
+              "name": "PotentialEquation",
+              "relative_error": 1.7797846176840234e-19,
+              "relative_error_node": 278
+            }
+          ],
+          "name": "oxide",
+          "relative_error": 1.7797846176840234e-19
+        },
+        {
+          "absolute_error": 41.996022167622264,
+          "equations": [
+            {
+              "absolute_error": 7.890599486452217,
+              "absolute_error_node": 4118,
+              "name": "ElectronContinuityEquation",
+              "relative_error": 5.883819107767856e-14,
+              "relative_error_node": 4118
+            },
+            {
+              "absolute_error": 34.10542268117005,
+              "absolute_error_node": 3924,
+              "name": "HoleContinuityEquation",
+              "relative_error": 1.863684181516047e-13,
+              "relative_error_node": 3924
+            },
+            {
+              "absolute_error": 1.674524559664614e-17,
+              "absolute_error_node": 3924,
+              "name": "PotentialEquation",
+              "relative_error": 1.6995031793077966e-16,
+              "relative_error_node": 3924
+            }
+          ],
+          "name": "sic",
+          "relative_error": 2.45376559547214e-13
+        }
+      ],
+      "relative_error": 2.453767375256758e-13
+    }
+  ],
+  "iteration": 3
+}

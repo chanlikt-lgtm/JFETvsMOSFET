@@ -1,0 +1,341 @@
+{
+  "primary_cases": [
+    "mos_dt010",
+    "jfet_dt010"
+  ],
+  "cases": {
+    "mos_dt020": {
+      "device": "mos",
+      "maximum_dt_us": 0.2,
+      "accepted_steps": 26,
+      "electrical_nodes": 5396,
+      "electrical_triangles": 10500,
+      "thermal_nodes": 6612,
+      "thermal_triangles": 12900,
+      "cell_width_um": 5.0,
+      "cold_initial_current_A_per_cm": 3.5778384062435986,
+      "cold_initial_current_method": "Saved drain contact current",
+      "cold_initial_mean_J_A_cm2": 7155.676812487197,
+      "cold_initial_VX_V": 0.0,
+      "final_current_A_per_cm": 0.8838529153320245,
+      "final_mean_J_A_cm2": 1767.705830664049,
+      "final_peak_J_A_cm2": 5626155.2675952315,
+      "peak_J_centroid_um": [
+        2.926666666666666,
+        0.0003333333333333333
+      ],
+      "peak_J_triangle_vertices_um": [
+        [
+          2.9199999999999995,
+          0.0
+        ],
+        [
+          2.9199999999999995,
+          0.001
+        ],
+        [
+          2.9399999999999995,
+          0.0
+        ]
+      ],
+      "Tmax_K": 1273.772424048061,
+      "Tmax_C": 1000.6224240480611,
+      "Tmax_node_um": [
+        5.0,
+        1.8150498910283084
+      ],
+      "max_heat_source_W_cm3": 1251083635183.9648,
+      "max_heat_source_centroid_um": [
+        2.966666666666666,
+        0.0003333333333333333
+      ],
+      "maximum_E_V_cm": 1095832.9547811237,
+      "maximum_E_centroid_um": [
+        2.8466666666666662,
+        0.0003333333333333333
+      ],
+      "current_at_Emax_A_cm2": 5252766.674250506,
+      "maximum_cold_n_over_Nc": 7.316708782281077,
+      "maximum_hot_n_over_Nc": 0.5238350810238662,
+      "endpoint_electrical_heat_W_per_cm": 353.6662042881159,
+      "endpoint_terminal_HV_power_W_per_cm": 353.5411661328098,
+      "endpoint_relative_heat_terminal_difference": 0.0003536735387108525,
+      "integrated_negative_local_heat_W_per_cm": -0.07967269940055115,
+      "cumulative_heat_input_J_per_cm": 0.002256762300646149,
+      "cumulative_stored_heat_J_per_cm": 0.002233589582123033,
+      "direct_final_enthalpy_J_per_cm": 0.002233589582123033,
+      "cumulative_bottom_loss_J_per_cm": 2.317271850702753e-05,
+      "cumulative_thermal_balance_residual_J_per_cm": -1.6088259197077903e-14,
+      "cumulative_thermal_balance_relative": -7.128911712355158e-12,
+      "max_step_thermal_balance_relative": 4.977285440902771e-11,
+      "maximum_KCL_residual_A_per_cm": 2.6798206573281085e-16,
+      "maximum_KCL_relative": 1.599039037193235e-16,
+      "final_VX_V": null,
+      "final_LV_power_W_per_cm": 0.0,
+      "max_cascode_voltage_residual_V": 0,
+      "max_potential_Newton_update_V": 2.3457430701263295e-13,
+      "max_carrier_Newton_update_cm3": 219237.27631180012
+    },
+    "mos_dt010": {
+      "device": "mos",
+      "maximum_dt_us": 0.1,
+      "accepted_steps": 44,
+      "electrical_nodes": 5396,
+      "electrical_triangles": 10500,
+      "thermal_nodes": 6612,
+      "thermal_triangles": 12900,
+      "cell_width_um": 5.0,
+      "cold_initial_current_A_per_cm": 3.5778384062435986,
+      "cold_initial_current_method": "Saved drain contact current",
+      "cold_initial_mean_J_A_cm2": 7155.676812487197,
+      "cold_initial_VX_V": 0.0,
+      "final_current_A_per_cm": 0.8896368785602731,
+      "final_mean_J_A_cm2": 1779.2737571205462,
+      "final_peak_J_A_cm2": 5677861.631225806,
+      "peak_J_centroid_um": [
+        2.926666666666666,
+        0.0003333333333333333
+      ],
+      "peak_J_triangle_vertices_um": [
+        [
+          2.9199999999999995,
+          0.0
+        ],
+        [
+          2.9199999999999995,
+          0.001
+        ],
+        [
+          2.9399999999999995,
+          0.0
+        ]
+      ],
+      "Tmax_K": 1268.760082807727,
+      "Tmax_C": 995.610082807727,
+      "Tmax_node_um": [
+        5.0,
+        1.8150498910283084
+      ],
+      "max_heat_source_W_cm3": 1265236629045.8513,
+      "max_heat_source_centroid_um": [
+        2.966666666666666,
+        0.0003333333333333333
+      ],
+      "maximum_E_V_cm": 1094556.2990336427,
+      "maximum_E_centroid_um": [
+        2.8466666666666662,
+        0.0003333333333333333
+      ],
+      "current_at_Emax_A_cm2": 5300938.728360477,
+      "maximum_cold_n_over_Nc": 7.316708782281077,
+      "maximum_hot_n_over_Nc": 0.5277857845618877,
+      "endpoint_electrical_heat_W_per_cm": 355.9794337294716,
+      "endpoint_terminal_HV_power_W_per_cm": 355.8547514241092,
+      "endpoint_relative_heat_terminal_difference": 0.00035037414805749734,
+      "integrated_negative_local_heat_W_per_cm": -0.07998001681444569,
+      "cumulative_heat_input_J_per_cm": 0.0022464087958147813,
+      "cumulative_stored_heat_J_per_cm": 0.002224856921557025,
+      "direct_final_enthalpy_J_per_cm": 0.0022248569215570255,
+      "cumulative_bottom_loss_J_per_cm": 2.155187424965472e-05,
+      "cumulative_thermal_balance_residual_J_per_cm": -8.101592313680683e-15,
+      "cumulative_thermal_balance_relative": -3.606463938698301e-12,
+      "max_step_thermal_balance_relative": 3.479589439286582e-11,
+      "maximum_KCL_residual_A_per_cm": 2.542595443101581e-16,
+      "maximum_KCL_relative": 2.414025216132813e-16,
+      "final_VX_V": null,
+      "final_LV_power_W_per_cm": 0.0,
+      "max_cascode_voltage_residual_V": 0,
+      "max_potential_Newton_update_V": 3.9102880630201915e-13,
+      "max_carrier_Newton_update_cm3": 437408.3386031133
+    },
+    "jfet_dt020": {
+      "device": "jfet",
+      "maximum_dt_us": 0.2,
+      "accepted_steps": 24,
+      "electrical_nodes": 6380,
+      "electrical_triangles": 12420,
+      "thermal_nodes": 7205,
+      "thermal_triangles": 14040,
+      "cell_width_um": 3.2,
+      "cold_initial_current_A_per_cm": 2.671399141968663,
+      "cold_initial_current_method": "Cold source quasi-Fermi voltage divided by the stated LV resistance per width; negligible cold gate current",
+      "cold_initial_mean_J_A_cm2": 8348.122318652071,
+      "cold_initial_VX_V": 0.8348122318652073,
+      "final_current_A_per_cm": 0.7408468517636667,
+      "final_mean_J_A_cm2": 2315.1464117614582,
+      "final_peak_J_A_cm2": 11885.347520401372,
+      "peak_J_centroid_um": [
+        1.7282318840579713,
+        4.166318238811729
+      ],
+      "peak_J_triangle_vertices_um": [
+        [
+          1.6800000000000002,
+          4.192163990162038
+        ],
+        [
+          1.7523478260869567,
+          4.114626736111111
+        ],
+        [
+          1.7523478260869567,
+          4.192163990162038
+        ]
+      ],
+      "Tmax_K": 1238.824480016035,
+      "Tmax_C": 965.6744800160351,
+      "Tmax_node_um": [
+        1.6,
+        7.695337648965122
+      ],
+      "max_heat_source_W_cm3": 2578679946.636453,
+      "max_heat_source_centroid_um": [
+        1.7741570258349086,
+        4.600156006186912
+      ],
+      "maximum_E_V_cm": 3344878.5464149825,
+      "maximum_E_centroid_um": [
+        0.9984000000000002,
+        0.05
+      ],
+      "current_at_Emax_A_cm2": 0.0001857190636876751,
+      "maximum_cold_n_over_Nc": 0.5555555555569186,
+      "maximum_hot_n_over_Nc": 0.09260906694790413,
+      "endpoint_electrical_heat_W_per_cm": 296.2324610114576,
+      "endpoint_terminal_HV_power_W_per_cm": 296.16722275181064,
+      "endpoint_relative_heat_terminal_difference": 0.00022027508324784506,
+      "integrated_negative_local_heat_W_per_cm": -0.26705440679659553,
+      "cumulative_heat_input_J_per_cm": 0.0020210070434295646,
+      "cumulative_stored_heat_J_per_cm": 0.001997484516943874,
+      "direct_final_enthalpy_J_per_cm": 0.0019974845169438734,
+      "cumulative_bottom_loss_J_per_cm": 2.3522526479375354e-05,
+      "cumulative_thermal_balance_residual_J_per_cm": -6.315260814293566e-15,
+      "cumulative_thermal_balance_relative": -3.124808908917424e-12,
+      "max_step_thermal_balance_relative": 1.5080269055754663e-11,
+      "maximum_KCL_residual_A_per_cm": 1.5715739433091426e-16,
+      "maximum_KCL_relative": 1.7760911406672877e-16,
+      "final_VX_V": 0.23151637456430615,
+      "final_LV_power_W_per_cm": 0.17151795365608566,
+      "max_cascode_voltage_residual_V": 9.77431731319367e-06,
+      "max_potential_Newton_update_V": 1.047323495809526e-14,
+      "max_carrier_Newton_update_cm3": 5306.431577787222,
+      "gate_component_diagnostics": {
+        "region": "Triangles whose three vertices are in the p+ gate implant",
+        "maximum_electron_current_A_cm2": 1.4629672884897006e-05,
+        "maximum_hole_current_A_cm2": 2478.2546720442897,
+        "median_total_current_A_cm2": 492.13575301873954,
+        "signed_heat_W_per_cm": 0.002559503286607813,
+        "absolute_heat_W_per_cm": 0.0028795588104037176
+      }
+    },
+    "jfet_dt010": {
+      "device": "jfet",
+      "maximum_dt_us": 0.1,
+      "accepted_steps": 42,
+      "electrical_nodes": 6380,
+      "electrical_triangles": 12420,
+      "thermal_nodes": 7205,
+      "thermal_triangles": 14040,
+      "cell_width_um": 3.2,
+      "cold_initial_current_A_per_cm": 2.671399141968663,
+      "cold_initial_current_method": "Cold source quasi-Fermi voltage divided by the stated LV resistance per width; negligible cold gate current",
+      "cold_initial_mean_J_A_cm2": 8348.122318652071,
+      "cold_initial_VX_V": 0.8348122318652073,
+      "final_current_A_per_cm": 0.7466325049315209,
+      "final_mean_J_A_cm2": 2333.2265779110026,
+      "final_peak_J_A_cm2": 11980.298817800001,
+      "peak_J_centroid_um": [
+        1.7282318840579713,
+        4.166318238811729
+      ],
+      "peak_J_triangle_vertices_um": [
+        [
+          1.6800000000000002,
+          4.192163990162038
+        ],
+        [
+          1.7523478260869567,
+          4.114626736111111
+        ],
+        [
+          1.7523478260869567,
+          4.192163990162038
+        ]
+      ],
+      "Tmax_K": 1232.3721475860518,
+      "Tmax_C": 959.2221475860518,
+      "Tmax_node_um": [
+        1.6,
+        7.347609909533533
+      ],
+      "max_heat_source_W_cm3": 2595657098.305205,
+      "max_heat_source_centroid_um": [
+        1.7741570258349086,
+        4.600156006186912
+      ],
+      "maximum_E_V_cm": 3347161.99454862,
+      "maximum_E_centroid_um": [
+        0.9984000000000002,
+        0.05
+      ],
+      "current_at_Emax_A_cm2": 0.00016470824481928692,
+      "maximum_cold_n_over_Nc": 0.5555555555569186,
+      "maximum_hot_n_over_Nc": 0.09333173058215101,
+      "endpoint_electrical_heat_W_per_cm": 298.5449354861709,
+      "endpoint_terminal_HV_power_W_per_cm": 298.4787956030818,
+      "endpoint_relative_heat_terminal_difference": 0.0002215898886737122,
+      "integrated_negative_local_heat_W_per_cm": -0.2681034214996538,
+      "cumulative_heat_input_J_per_cm": 0.0020062307822954176,
+      "cumulative_stored_heat_J_per_cm": 0.0019841300601030868,
+      "direct_final_enthalpy_J_per_cm": 0.0019841300601030868,
+      "cumulative_bottom_loss_J_per_cm": 2.2100722185091187e-05,
+      "cumulative_thermal_balance_residual_J_per_cm": -7.23943474612021e-15,
+      "cumulative_thermal_balance_relative": -3.6084755602430004e-12,
+      "max_step_thermal_balance_relative": 1.8862202524300154e-11,
+      "maximum_KCL_residual_A_per_cm": 2.0402241374614431e-16,
+      "maximum_KCL_relative": 1.7357550947094092e-16,
+      "final_VX_V": 0.2333230444494979,
+      "final_LV_power_W_per_cm": 0.1742063695265778,
+      "max_cascode_voltage_residual_V": 9.726084065242446e-06,
+      "max_potential_Newton_update_V": 1.500441771890317e-12,
+      "max_carrier_Newton_update_cm3": 694811.087863419,
+      "gate_component_diagnostics": {
+        "region": "Triangles whose three vertices are in the p+ gate implant",
+        "maximum_electron_current_A_cm2": 1.2733792301693674e-05,
+        "maximum_hole_current_A_cm2": 2441.8310923222925,
+        "median_total_current_A_cm2": 485.13021711795864,
+        "signed_heat_W_per_cm": 0.002467680134262167,
+        "absolute_heat_W_per_cm": 0.0027820642426495037
+      }
+    }
+  },
+  "time_step_sensitivity": {
+    "mos": {
+      "comparison": "Fine dt_max 0.1 us minus coarse dt_max 0.2 us; adaptive smaller initial steps in both",
+      "Tmax_change_K": -5.012341240334081,
+      "Tmax_relative_change": -0.003935036703342054,
+      "temperature_rise_relative_change": -0.005147343585164665,
+      "current_relative_change": 0.006544033659803938,
+      "peak_J_relative_change": 0.009190354899799136,
+      "integrated_heat_input_relative_change": -0.004587769313765588,
+      "temperature_peak_position_change_um": [
+        0.0,
+        0.0
+      ]
+    },
+    "jfet": {
+      "comparison": "Fine dt_max 0.1 us minus coarse dt_max 0.2 us; adaptive smaller initial steps in both",
+      "Tmax_change_K": -6.452332429983244,
+      "Tmax_relative_change": -0.0052084314881312155,
+      "temperature_rise_relative_change": -0.0068727782107610436,
+      "current_relative_change": 0.007809513064786389,
+      "peak_J_relative_change": 0.007988937406806507,
+      "integrated_heat_input_relative_change": -0.007311335792809737,
+      "temperature_peak_position_change_um": [
+        0.0,
+        -0.34772773943158874
+      ]
+    }
+  },
+  "limits": "Independent assumed model; cold electrical mesh and two pulse time steps checked. No hot electrical mesh study, substrate-depth study, or physical parameter calibration is claimed. Current peaks are reconstructed triangle vectors."
+}

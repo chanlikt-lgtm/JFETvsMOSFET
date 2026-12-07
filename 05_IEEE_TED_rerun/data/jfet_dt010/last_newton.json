@@ -1,0 +1,46 @@
+{
+  "devices": [
+    {
+      "absolute_error": 31.260428894744564,
+      "name": "jfet",
+      "regions": [
+        {
+          "absolute_error": 31.260428894744564,
+          "equations": [
+            {
+              "absolute_error": 22.87308354751721,
+              "absolute_error_node": 4098,
+              "name": "ElectronContinuityEquation",
+              "relative_error": 1.1587890951482281e-13,
+              "relative_error_node": 4098
+            },
+            {
+              "absolute_error": 8.38734534722735,
+              "absolute_error_node": 1664,
+              "name": "HoleContinuityEquation",
+              "relative_error": 2.8043681437633483e-14,
+              "relative_error_node": 1664
+            },
+            {
+              "absolute_error": 4.563494173874313e-17,
+              "absolute_error_node": 2244,
+              "name": "PotentialEquation",
+              "relative_error": 1.122496069729497e-14,
+              "relative_error_node": 2244
+            }
+          ],
+          "name": "SiC",
+          "relative_error": 1.5514755164975127e-13
+        },
+        {
+          "absolute_error": 0.0,
+          "equations": [],
+          "name": "air",
+          "relative_error": 0.0
+        }
+      ],
+      "relative_error": 1.5514755164975127e-13
+    }
+  ],
+  "iteration": 2
+}

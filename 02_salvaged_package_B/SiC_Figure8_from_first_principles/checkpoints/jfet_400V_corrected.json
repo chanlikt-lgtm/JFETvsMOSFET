@@ -1,0 +1,47 @@
+{
+  "currents_A_cm": {
+    "drain": 2.7724474788718605,
+    "source": -2.7724474788718605,
+    "gate_left": -1.0167170701706935e-30,
+    "gate_right": -8.136468440477301e-31
+  },
+  "current_balance_A_cm": -1.8303639142184236e-30,
+  "electrical_terminal_power_W_cm": 1108.9789915487443,
+  "integrated_JdotE_W_cm": 1132.3497964435537,
+  "integrated_dissipation_W_cm": 1131.1461275414208,
+  "integrated_conservative_heat_W_cm": 1108.9789915487443,
+  "integrated_conservative_dissipation_W_cm": 1108.9789915487443,
+  "negative_conservative_heat_W_cm": -0.3177957206400201,
+  "max_current_density_A_cm2": 43159.668071913686,
+  "max_temperature_K": 300.0,
+  "nodes": 6380,
+  "triangles": 12420,
+  "bias": {
+    "drain": 400.0,
+    "source": 0.0,
+    "gate_left": 0.0,
+    "gate_right": 0.0
+  },
+  "parameters": {
+    "width_um": 3.2,
+    "gap_um": 1.2,
+    "gate_depth_um": 4.0,
+    "channel_length_um": 1.2,
+    "drift_length_um": 10.0,
+    "drain_contact_depth_um": 0.3,
+    "neck_doping_cm3": 1e+17,
+    "drift_doping_cm3": 1500000000000000.0,
+    "source_drain_doping_cm3": 1e+19,
+    "gate_doping_cm3": 1e+19,
+    "relative_permittivity": 9.7,
+    "electron_vsat_300_cm_s": 12000000.0,
+    "hole_vsat_300_cm_s": 10000000.0,
+    "electron_mobility_exponent": 2.8,
+    "hole_mobility_300_cm2_V_s": 100.0,
+    "srh_lifetime_s": 1e-06,
+    "starting_temperature_K": 300.0,
+    "gate_contact_inset_um": 0.01
+  },
+  "refinement": 1.0,
+  "boundary_revision": "Gate metal ends 10 nm inside p+ block; excludes p/n-interface endpoint"
+}

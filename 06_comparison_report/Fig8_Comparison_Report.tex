@@ -1,0 +1,350 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{siunitx}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\sisetup{detect-all}
+\newcommand{\yes}{\textcolor{green!50!black}{$\checkmark$}}
+\newcommand{\no}{\textcolor{red!70!black}{$\times$}}
+\usepackage{xcolor}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\title{Reconstructions of Figure 8 of Wu \emph{et al.} (2021):\\
+reproducibility check and comparison with the paper}
+\date{6 December 2026}
+\author{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Two independent numerical reconstructions of the 4\,\si{\micro\second}, 400\,V short-circuit
+current-density maps in Fig.~8 of Wu \emph{et al.}, \emph{Microelectronics Reliability} 126 (2021) 114271,
+were checked. The finite-volume package (\texttt{fig8\_*.py}, ``package A'') was rerun from scratch and
+reproduces its delivered results to about $10^{-9}$. The DEVSIM-based package
+(\texttt{SiC\_Figure8\_from\_first\_principles}, ``package B'') was recovered from a truncated archive;
+its 0.1\,\si{\micro\second} results are intact and its plots regenerate. Against the paper's own
+SILVACO results, package A reproduces the central conclusion (the cascode JFET suppresses the short-circuit
+current better and runs cooler) but is 150--300\,\si{\celsius} cooler than the paper. Package B gets the
+MOSFET temperature closer but reverses the central conclusion: its JFET carries more current than the
+MOSFET and runs nearly as hot. Although the two packages use different thermal parameters, they produce
+the same peak temperature rise per unit input energy to within 6\% for each device. Every temperature
+difference between them therefore comes from the electrical solution, chiefly the JFET neck design and the
+cascode feedback.
+\end{abstract}
+
+\section{Material examined}
+
+\begin{description}
+\item[Paper.] R.~Wu \emph{et al.}, ``Measurement and simulation of short circuit current sharing under
+parallel connection: SiC MOSFETs and SiC Cascode JFETs'', \emph{Microelectron. Reliab.} 126 (2021) 114271,
+doi:10.1016/j.microrel.2021.114271. Simulation results used here: Fig.~7 (current and hot-spot
+temperature versus time), Fig.~8 (log current density at 4\,\si{\micro\second}) and Fig.~9 (temperature at
+4\,\si{\micro\second}). Conditions: 400\,V DC link, $V_{GS}=20$\,V, 4\,\si{\micro\second} pulse.
+\item[Package A.] \texttt{SiC\_Figure8\_Source\_Plots\_Data.zip}: hand-written 2D finite-volume
+drift--diffusion solver on a rectangular grid, with transient heat flow and a floating cascode node. Models
+the SiC MOSFET, the HV SiC JFET and the LV Si MOSFET as devices. Identical scripts are in
+\texttt{SiC\_Figure8\_All\_Python.zip} and the \texttt{F:} project folder.
+\item[Package B.] \texttt{SiC\_Figure8\_Code\_and\_Data.zip} (truncated, no central directory): DEVSIM
+2.12 on a triangular mesh, with a triangular-FE heat solver. The LV Si MOSFET is a fixed resistor.
+\end{description}
+
+\section{Model set-up against the paper}
+
+The paper's Table~1 fixes only doping levels, two lengths and the oxide thickness. Everything else
+(cell geometry, JFET neck doping, transport laws, thermal stack, LV MOSFET) had to be assumed in both
+reconstructions. Table~\ref{tab:setup} lists what each package chose.
+
+\begin{table}[H]
+\centering\small
+\caption{Device and model set-up. ``--'' means not given. Values in \textbf{bold} are where the two
+packages differ most consequentially.}
+\label{tab:setup}
+\begin{tabularx}{\linewidth}{@{}lYYY@{}}
+\toprule
+Parameter & Paper Table~1 & Package A & Package B \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{SiC MOSFET}}\\
+Drift doping / thickness & $1.5\times10^{15}$, 8\,\si{\micro\metre} & $1.5\times10^{15}$, 8\,\si{\micro\metre} & $1.5\times10^{15}$, 7--8\,\si{\micro\metre} \\
+Source / drain doping & $10^{19}$ / $10^{19}$ & $10^{19}$ / $10^{19}$ & $10^{19}$ / $10^{19}$ \\
+P-body doping & $2.5\times10^{17}$ & $2.5\times10^{17}$, 1\,\si{\micro\metre} deep & $2.5\times10^{17}$, 1\,\si{\micro\metre} deep \\
+Channel length & 0.2\,\si{\micro\metre} & 0.2\,\si{\micro\metre} & 0.2\,\si{\micro\metre} \\
+Oxide thickness & 50\,nm & 50\,nm & 50\,nm \\
+Half-cell width & -- & 5\,\si{\micro\metre} & 5\,\si{\micro\metre} \\
+Gate overlap starts at & -- & $x=1.45$\,\si{\micro\metre} & $x=2.7$\,\si{\micro\metre} \\
+Inversion-layer mobility & -- & bulk combined with $32\,t^{-0.85}$ within $\sim$24\,nm & $50\,t^{-1.5}$ in a fixed window \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{HV SiC JFET}}\\
+Drift doping / thickness & $1.5\times10^{15}$, 10\,\si{\micro\metre} & $1.5\times10^{15}$, 10\,\si{\micro\metre} & $1.5\times10^{15}$, 10\,\si{\micro\metre} \\
+Gate (p$^+$) doping & $10^{19}$ & $10^{19}$, 3.8\,\si{\micro\metre} deep & $10^{19}$, 4.0\,\si{\micro\metre} deep \\
+Opening between gates & -- & 1.22\,\si{\micro\metre} & 1.2\,\si{\micro\metre} \\
+Channel (neck) length & 1.2\,\si{\micro\metre} & \textbf{3.35\,\si{\micro\metre}} (source 0.45\,\si{\micro\metre} deep) & \textbf{1.2\,\si{\micro\metre}} (source 2.8\,\si{\micro\metre} deep) \\
+Neck doping & -- & $\mathbf{3.5\times10^{16}}$ & $\mathbf{1\times10^{17}}$ \\
+Half-cell width & -- & 3.2\,\si{\micro\metre} & 3.2\,\si{\micro\metre} \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Cascode and LV Si MOSFET}}\\
+LV device & shown in Fig.~8(b) & \textbf{2D Si MOSFET, coupled thermally and electrically} & \textbf{fixed $10^{-4}\,\Omega\,$cm$^2$ resistor at 300\,K} \\
+Cascode node $V_X$, $t=0\to4$\,\si{\micro\second} & -- & 1.65\,$\to$\,0.40\,V & 0.78\,$\to$\,0.23\,V \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Transport and thermal}}\\
+Electrical solver & SILVACO & finite volume, rectangular grid & DEVSIM, triangular mesh \\
+Bulk electron mobility, 300\,K & -- & Caughey--Thomas, 950\,cm$^2$/Vs max & Caughey--Thomas, 1141\,cm$^2$/Vs max \\
+Thermal conductivity & -- & $3.0\,(T/300)^{-1.26}$\,W/cm\,K & $3.7\,(T/300)^{-1.3}$\,W/cm\,K \\
+Heat capacity & -- & NIST Shomate fit & $690\to1190$\,J/kg\,K \\
+Thermal domain / heat sink & ``$R_{th,jc}$ of datasheet order'' & 120\,\si{\micro\metre}, base at 298\,K & 80\,\si{\micro\metre}, base at 300\,K \\
+Initial state & gate rise simulated & cold, fully on & cold, fully on \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent Both packages follow Table~1 for the MOSFET. For the JFET they read ``channel length 1.2\,\si{\micro\metre}''
+differently: package B takes it as the neck length and needs a heavily doped neck ($10^{17}$) to keep a
+1.2\,\si{\micro\metre} opening from pinching off; package A uses a longer, lighter neck. The paper gives
+neither the neck doping nor the opening, and these set the JFET's saturation current more than any other
+single input.
+
+\section{Reproducibility}
+
+\subsection{Package A: full rerun}
+The base case (\texttt{python fig8\_run.py}) ran in 2\,min\,46\,s with no errors. Against the delivered
+\texttt{runs/base}:
+\begin{itemize}
+\item every physical quantity in the transient history and every 4\,\si{\micro\second} field array agrees
+to $\lesssim10^{-9}$ relative;
+\item only diagnostic columns (solver residuals and current-balance errors, all $\le10^{-7}$) differ, at
+round-off level;
+\item all checks in \texttt{validation.json} remain far below their thresholds.
+\end{itemize}
+The plotting step was rerun with the paper PDF. The line-cut table matches the delivered CSV to
+$2\times10^{-12}$, and the paper-colour statistics are identical (Table~\ref{tab:cuts}). The only visible
+difference is that the JFET current and temperature maxima swap between two grid cells at
+$x=1.580$ and $1.620$\,\si{\micro\metre}, either side of the symmetry line, where the values are tied.
+
+\subsection{Package B: salvage}
+The archive has no central directory. Scanning the local file headers recovered 41 files, all passing
+their CRC-32 checks; the nine code files also match the archive's own \texttt{code\_hashes.json} (SHA-256).
+Lost: the 0.2\,\si{\micro\second} MOSFET run (field file truncated), the report PDF, the original figures,
+\texttt{verification/}, \texttt{requirements.txt}, \texttt{paper\_and\_scope.json}, \texttt{licenses/}
+and probably the modified DEVSIM helper the solver imports. The solver therefore cannot be rerun as is, but
+its plotting script needs only NumPy and Matplotlib and regenerated all five figures from the intact
+0.1\,\si{\micro\second} MOSFET and JFET runs. They match the values stated in the package README.
+
+\section{Comparison with the paper}
+
+Paper values are read from the published figures and are uncertain by roughly $\pm5\%$. The paper gives
+die currents in amperes for a 20\,A device without an active area, while both reconstructions give A/cm$^2$,
+so only ratios and trends are compared.
+
+\begin{table}[H]
+\centering\small
+\caption{Values at 4\,\si{\micro\second}.}
+\label{tab:main}
+\begin{tabularx}{\linewidth}{@{}Yccc@{}}
+\toprule
+ & Paper (SILVACO) & Package A & Package B \\
+\midrule
+MOSFET hot spot & $\approx\!1087$\,\si{\celsius} (Fig.~9) & 801\,\si{\celsius} & 996\,\si{\celsius} \\
+JFET hot spot & $\approx\!710$\,\si{\celsius} (Fig.~9) & 566\,\si{\celsius} & 959\,\si{\celsius} \\
+MOSFET $-$ JFET temperature & $\approx\!+370$\,\si{\celsius} & $+235$\,\si{\celsius} \yes & $+37$\,\si{\celsius} \no \\
+Mean current density, MOSFET / JFET & -- & 1705 / 1448\,A/cm$^2$ & 1779 / 2333\,A/cm$^2$ \\
+JFET $\div$ MOSFET current & $37/52\approx0.71$ (Fig.~7) & 0.85 \yes & 1.31 \no \\
+Current fall over pulse, MOSFET / JFET & 57\% / 64\% from peak & 63\% / 70\% from $t=0$ & 75\% / 72\% from $t=0$ \\
+JFET suppresses SC current better & yes & yes \yes & no \no \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent The fall-off row is not strictly like for like: the paper's current rises and peaks at about
+0.6--0.9\,\si{\micro\second}, whereas both reconstructions start from a cold, fully-on state at $t=0$ and
+omit the gate rise.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/key_values.pdf}
+\caption{Key values at 4\,\si{\micro\second}. Paper temperatures are the top labels of the Fig.~9 colour
+scales; the paper current ratio is read from Fig.~7.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/histories.pdf}
+\caption{Pulse histories of both reconstructions. Left: drain current normalised to its $t=0$ value; the
+paper points are the 4\,\si{\micro\second} current divided by the Fig.~7 peak. Right: hot-spot
+temperature.}
+\end{figure}
+
+\subsection{Spatial features}
+
+\begin{table}[H]
+\centering\small
+\caption{Location of current and temperature maxima.}
+\label{tab:spatial}
+\begin{tabularx}{\linewidth}{@{}lYYY@{}}
+\toprule
+Feature & Paper & Package A & Package B \\
+\midrule
+MOSFET current peak & drain end of gate-oxide interface & $x=2.95$, $y=0.01$\,\si{\micro\metre} \yes & surface, end of channel \yes \\
+JFET current peak & midway between gates & centre of neck, $x=1.60$\,\si{\micro\metre} \yes & centre of neck \yes \\
+MOSFET hot spot & near surface, drain side & $x=4.9$, $y=2.1$\,\si{\micro\metre} \yes & $x=5.0$, $y\approx2$\,\si{\micro\metre} \yes \\
+JFET hot spot & centred, $\approx\!7$\,\si{\micro\metre} deep & $x=1.62$, $y=5.8$\,\si{\micro\metre} \yes & $x=1.6$, $y\approx7.4$\,\si{\micro\metre} \yes \\
+LV Si MOSFET & shown as device in Fig.~8(b) & modelled as device & fixed resistor \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent Both packages place the current and temperature maxima where the paper does. The difference is
+in magnitudes and in the MOSFET/JFET balance, not in where things happen. Package B also shows
+$10^2$--$10^3$\,A/cm$^2$ in the JFET p$^+$ gates, attributed by its README to hole currents in the hot
+gates; package A shows almost no gate current.
+
+\subsection{Line cuts through the paper's colour map (package A)}
+
+\begin{table}[H]
+\centering\small
+\caption{Package A against colours read from the paper's Fig.~8, rerun and delivered values identical.}
+\label{tab:cuts}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Cut & Points above floor & Median $\log_{10}(J_{\rm model}/J_{\rm paper})$ & Median ratio \\
+\midrule
+SiC MOSFET, drain side ($x=4.45$\,\si{\micro\metre}) & 73 & $-0.157$ & 0.70 \\
+HV SiC JFET, neck ($y=4.18$\,\si{\micro\metre}) & 15 & $-0.065$ & 0.86 \\
+LV Si MOSFET, drain side ($x=1.49$\,\si{\micro\metre}) & 61 & $+0.140$ & 1.38 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/A_cuts.pdf}
+\caption{Package A line cuts (lines) with values read from the paper's Fig.~8 colours (circles).}
+\end{figure}
+
+\section{Why the temperatures differ}
+\label{sec:why}
+
+\subsection{Heating per unit energy is the same in both packages}
+
+Table~\ref{tab:energy} divides each device's peak temperature rise by the electrical energy delivered per
+unit active area over the 4\,\si{\micro\second} pulse. For package B, energy per stripe width (J/cm) is
+divided by the modelled cell width (5 and 3.2\,\si{\micro\metre}).
+
+\begin{table}[H]
+\centering\small
+\caption{Input energy and peak temperature rise at 4\,\si{\micro\second}.}
+\label{tab:energy}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Package A} & \multicolumn{3}{c}{Package B} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Device & $E$ (J/cm$^2$) & $\Delta T_{\max}$ (K) & K per J/cm$^2$ & $E$ (J/cm$^2$) & $\Delta T_{\max}$ (K) & K per J/cm$^2$ \\
+\midrule
+SiC MOSFET & 3.82 & 776 & 203 & 4.49 & 969 & 216 \\
+HV SiC JFET & 3.67 & 541 & 147 & 6.27 & 932 & 149 \\
+LV Si MOSFET & 0.0074 & $\approx$2 & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Three conclusions follow.
+\begin{enumerate}
+\item \textbf{The thermal models are effectively equivalent.} Despite a 23\% difference in room-temperature
+conductivity, different heat-capacity laws and different substrate depths, the temperature rise per joule
+agrees to 6\% (MOSFET) and 1\% (JFET). Over 4\,\si{\micro\second} the heat diffusion length in hot SiC is
+only about 8--10\,\si{\micro\metre}, so the heat sink depth (80 or 120\,\si{\micro\metre}) hardly matters and
+the result is set by SiC's own heat capacity and conductivity near the surface.
+\item \textbf{Geometry alone makes the JFET about 30\% cooler per joule.} In both packages the JFET reaches
+only 0.69--0.72 of the MOSFET's temperature rise for the same energy. The MOSFET's heat is generated in a
+thin region near the surface at the drain end of the channel; the JFET's is spread through the neck and
+the upper drift region, centred 6--7\,\si{\micro\metre} deep (Table~\ref{tab:spatial}), with more silicon carbide around it
+to absorb it.
+\item \textbf{All differences between A and B are electrical.} Package B's JFET is hotter because it
+receives 71\% more energy (6.27 against 3.67\,J/cm$^2$), not because its thermal model differs.
+\end{enumerate}
+
+\subsection{Package B's JFET: neck design and cascode feedback}
+
+The extra energy is already present before any heating. Package B's JFET starts at 7807\,A/cm$^2$ against
+4754\,A/cm$^2$ in package A, 1.64 times higher. Two set-up differences in Table~\ref{tab:setup} both raise it:
+\begin{itemize}
+\item a shorter (1.2 against 3.35\,\si{\micro\metre}), three times more heavily doped neck, which has a much
+lower resistance and pinches off less;
+\item a weaker cascode feedback: the fixed resistor holds the node at $V_X=0.78$\,V at the start against
+1.65\,V for package A's LV MOSFET, and the JFET gate--source bias is $-V_X$, so B's JFET is less pinched.
+\end{itemize}
+The two effects cannot be separated from the existing runs; a package-B rerun with package A's neck, or
+with $V_X$ imposed from package A, would do so.
+
+\subsection{Package A against the paper}
+
+If the paper's devices heat at a similar rate per joule (about 200\,K per J/cm$^2$ for the MOSFET), its
+$\approx$1060\,K rise implies roughly 5\,J/cm$^2$, about 35\% more energy than package A delivers. A
+rough integration of the paper's Fig.~7 currents gives about 0.125\,J (MOSFET) and 0.092\,J (JFET) per die,
+a ratio of 0.74, close to the 0.65 ratio of their temperature rises. Without the die's active area these
+cannot be turned into J/cm$^2$, so whether the 35\% gap lies in the current (mobility, channel and
+neck design) or in the paper's thermal stack cannot be decided from the published material. The missing
+gate rise is unlikely to explain it: package A starts at its highest current, so skipping the paper's
+0.6--0.9\,\si{\micro\second} rise to peak, if anything, adds energy rather than removing it.
+
+\section{Assessment}
+
+\paragraph{Package A} is the closer reproduction of the paper. It has the right sign and roughly the right
+size of the MOSFET--JFET differences in both current and temperature, the right locations for all current
+and temperature maxima, and the best line-cut agreement in the JFET neck. Its main shortfall is that both
+devices are 150--300\,\si{\celsius} cooler than the paper, which Section~\ref{sec:why} shows would correspond to about 35\%
+less input energy if the paper's devices heat at a similar rate per joule; the paper does not give enough
+to confirm that.
+
+\paragraph{Package B} places its hot spots correctly and its MOSFET temperature is within about
+90\,\si{\celsius} of the paper, but its JFET carries 31\% more current than its MOSFET and runs within
+40\,\si{\celsius} of it, contradicting the paper's central result. Its own README states that it does not
+reproduce the Fig.~9 temperature separation. Its thermal model is not at fault: its JFET receives 71\% more
+energy than package A's, from a more conductive neck and a weaker cascode feedback. Both are assumptions
+the paper leaves open, so package B is not wrong so much as differently specified; but on the evidence of
+the paper's Figs.~7 and 9, package A's JFET specification is the more representative one.
+
+\paragraph{Limits of this comparison.} Paper values are digitised from figures; absolute currents cannot
+be compared without the die's active area; neither reconstruction simulates the gate rise, so the early
+current peak in the paper's Fig.~7 has no counterpart; and package B could not be rerun because part of its
+archive is lost.
+
+\appendix
+\section{Supporting figures}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/A_current_density.pdf}
+\caption{Package A: current density at 4\,\si{\micro\second} (regenerated).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/A_temperature_4us.pdf}
+\caption{Package A: lattice temperature at 4\,\si{\micro\second}; crosses mark the maxima.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/A_pulse.pdf}
+\caption{Package A: drain current and peak temperature during the pulse (regenerated).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/B_current_density.pdf}
+\caption{Package B: current density at 4\,\si{\micro\second} (regenerated from salvaged data).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/B_temperature_4us.pdf}
+\caption{Package B: lattice temperature at 4\,\si{\micro\second} (regenerated from salvaged data).}
+\end{figure}
+
+\end{document}

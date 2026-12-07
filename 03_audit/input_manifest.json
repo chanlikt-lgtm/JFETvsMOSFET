@@ -1,0 +1,38 @@
+{
+  "input_files": {
+    "SiC_Figure8_IEEE_TED.pdf": {
+      "sha256": "7faaec7fb33f792632568418d74e4dff7952212d0b53ba1276967fe34231287e",
+      "bytes": 258765
+    },
+    "306433539.pdf": {
+      "sha256": "e4e3ec040206ce5e9c59cc8dae112e5ae352a32e59e06e1291da66dd95443214",
+      "bytes": 1191486
+    },
+    "SiC_Figure8_All_Python.zip": {
+      "sha256": "e063295949e4b887ba3947f6d817b1538390afb34dce8e5c1d02c5ee6e37c59f",
+      "bytes": 22260
+    },
+    "SiC_Figure8_IEEE_TED_LaTeX.zip": {
+      "sha256": "6b04a598f40d4b108b9489f91c1ef9fb2aeeac5bc1c264fa6ce7b3ec3290a6b4",
+      "bytes": 800550
+    },
+    "SiC_Figure8_IEEE_TED.docx": {
+      "sha256": "dcfb5682ade2b0353c1145396eec6df6a3b30a5cb1d0e43e143312fd765c3069",
+      "bytes": 394490
+    },
+    "SiC_Figure8_IEEE_TED.doc": {
+      "sha256": "6f69b7215ac3b5982781405863ab8a18ef45df89d2a68d3a362eb67312b51fce",
+      "bytes": 784384
+    }
+  },
+  "manuscript_rebuild_extracted_text_matches_attachment": true,
+  "python": "3.12.16",
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8",
+    "PyMuPDF": "1.26.6"
+  },
+  "fresh_solver_command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python solver_release/fig8_run.py --output runs/fresh_base",
+  "published_document_doi": "10.1016/j.microrel.2021.114271"
+}

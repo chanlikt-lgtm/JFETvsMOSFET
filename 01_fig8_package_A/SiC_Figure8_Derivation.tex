@@ -1,0 +1,514 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools,booktabs,tabularx,array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{graphicx,caption,fancyhdr,enumitem}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Short-circuit current density in SiC power transistors},pdfsubject={Poisson and Boltzmann transport reconstruction of Figure 8}}
+\definecolor{ink}{HTML}{172E44}
+\definecolor{accent}{HTML}{05617F}
+\definecolor{pale}{HTML}{EDF5F8}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{topsep=2pt,itemsep=2pt,leftmargin=1.55em}
+\captionsetup{font=small,labelfont={bf,color=ink},skip=5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{ink} Electrothermal reconstruction of Figure 8}
+\rhead{\small\color{ink} 4H-SiC power transistors}
+\cfoot{\small\color{ink}\thepage}
+\newcommand{\Vt}{V_{\!T}}
+\newcommand{\dif}{\,\mathrm{d}}
+\newcommand{\unitJ}{\ensuremath{\mathrm{A\,cm^{-2}}}}
+\newcommand{\mic}{\ensuremath{\mathrm{\mu m}}}
+\newcommand{\microsec}{\ensuremath{\mathrm{\mu s}}}
+\newcommand{\e}[2]{\ensuremath{#1\times 10^{#2}}}
+\newcommand{\degC}{\ensuremath{{}^{\circ}\mathrm C}}
+\newcommand{\ve}[1]{\boldsymbol{#1}}
+\newcommand{\emphblue}[1]{\textcolor{accent}{\textbf{#1}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\graphicspath{{figures/}}
+\IfFileExists{computed_results.tex}{\input{computed_results.tex}}{}
+\begin{document}
+{\color{accent}\large\bfseries Figure 8 \quad\textbar\quad 400 V short circuit}\par
+\vspace{.5em}
+{\color{ink}\fontsize{27}{30}\selectfont\bfseries Short-circuit current density\par
+in SiC power transistors}\par
+\vspace{.65em}
+{\large Poisson, Boltzmann transport and transient heat flow}\par
+\vspace{1em}
+\section*{Nomenclature}
+{\small\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}lYl@{}}
+\toprule
+Symbol & Definition & Units \\
+\midrule
+$x,y,z$ & Lateral position, depth below the surface, out-of-plane coordinate & \mic\ or cm \\
+$t,T,T_0$ & Time, local lattice temperature, initial temperature ($298.15$ K) & \microsec, K, K \\
+$\psi,\ve E$ & Electrostatic potential and field, $\ve E=-\nabla\psi$ & V, V/cm \\
+$q,k_B,\hbar$ & Positive elementary charge, Boltzmann constant, reduced Planck constant & C, J/K, J s \\
+$f_s,\ve k,\ve v_s,m_s^*$ & Carrier occupation, wave vector, group velocity, effective mass & 1, cm$^{-1}$, cm/s, kg \\
+$n,p,C$ & Electron density, hole density, net ionized doping $N_D^+-N_A^-$ & cm$^{-3}$ \\
+$N_C,N_V,n_i$ & Conduction/valence densities of states and intrinsic density & cm$^{-3}$ \\
+$E_g,b,\Vt$ & Bandgap, half-gap in volts $E_g/(2q)$, thermal voltage $k_BT/q$ & eV, V, V \\
+$\varepsilon,\varepsilon_{ox},t_{ox}$ & Semiconductor and oxide permittivity, oxide thickness & F/cm, F/cm, nm \\
+$\mu_s,D_s,\tau_s$ & Mobility, diffusion coefficient, momentum relaxation time & cm$^2$/V s, cm$^2$/s, s \\
+$\ve J_n,\ve J_p,\ve J$ & Electron, hole and total conventional current density & \unitJ \\
+$V_D,V_G,V_X$ & External drain, external gate and internal node voltages & V \\
+$L_{ch},L_d,a,W$ & Channel length, drift thickness, half-neck width, cell width & \mic \\
+$\ell,d,A_f,B$ & Edge coordinate, spacing, face area per unit $z$, Bernoulli function & cm, cm, cm, 1 \\
+$\kappa,C_V,H,Q_L$ & Thermal conductivity, volumetric heat capacity, enthalpy density, lattice heating & W/cm K, J/cm$^3$K, J/cm$^3$, W/cm$^3$ \\
+\bottomrule
+\end{tabularx}
+}
+\vspace{.8em}
+
+\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+\textbf{Target.} Wu et al.~\cite{wu}, Fig.~8, reports simulated current density at \(t=4\,\microsec\).
+Panel (a) is a high-voltage SiC MOSFET. Panel (b) shows a high-voltage SiC JFET and
+a low-voltage Si MOSFET inset. The corresponding lattice-temperature maps are in the paper's Fig.~9.}}
+
+\clearpage
+\section{Device geometry and short-circuit bias}
+The paper specifies \(V_{DC}=400\) V, an external \(V_{GS}=20\) V and a \(4\,\microsec\) short circuit~\cite{wu}.
+Coordinates use the map axes as micrometres. The reconstruction assumes a two-dimensional stripe
+invariant in \(z\) and an abrupt voltage step. The unreported implant shapes, cascode node and
+thermal boundaries are supplied by the assumptions below.
+\begin{table}[ht]
+\centering\small
+\caption{Published inputs from Table 1 of Wu et al.~\cite{wu}. The JFET channel length is assigned to the vertical neck segment.}
+\begin{tabularx}{\linewidth}{@{}Ycc@{}}
+\toprule
+Input & SiC MOSFET & HV SiC JFET \\
+\midrule
+\(N_D\) in source and drain (cm$^{-3}$) & \e{1}{19} & \e{1}{19} \\
+\(N_D\) in drift (cm$^{-3}$) & \e{1.5}{15} & \e{1.5}{15} \\
+\(L_{ch}\) (\mic) & 0.20 & 1.20 \\
+\(L_d\) (\mic) & 8.0 & 10.0 \\
+\(N_A\) in MOS body / JFET p$^+$ gate (cm$^{-3}$) & \e{2.5}{17} & \e{1}{19} \\
+Gate oxide thickness (nm) & 50 & \textemdash \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\begin{table}[ht]
+\centering\small
+\caption{Reconstructed geometry and circuit closure. Distances are in \mic.}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Cell & Geometry used in the simulation \\
+\midrule
+SiC MOSFET &
+$x\in[0,5]$, $y\in[0,9.6]$. P-body ends at $x=3.0$, $y=1.0$.
+Source ends at $x=2.58$ below $y=0.10$ and extends to $x=2.80$ above that depth.
+The implant depth is 0.37. Top source/body tie ends at $x=1.45$, where the oxide begins.
+Drift below the body spans $y=1$ to 9 with an n$^+$ termination. \\[2pt]
+HV SiC JFET &
+$x\in[0,3.2]$, $y\in[0,15.8]$. P$^+$ shoulders flank $x=0.99$ to 2.21 and extend to $y=3.8$.
+Top ohmic gate contacts span $x\leq0.4$ and $x\geq2.8$.
+The central source implant ends at $y=0.45$. The 1.22-wide neck spans $2.6\le y\le3.8$
+and joins the upper n-type column. Both use \(N_{\mathrm{ch}}=\e{3.5}{16}\,\mathrm{cm^{-3}}\).
+Drift spans $y=3.8$ to 13.8. \\[2pt]
+LV Si MOSFET &
+$x\in[0,1.72]$, $y\in[0,7.6]$ locally. Body ends at $x=1.12$, $y=0.80$.
+Drift and body doping are \e{3}{16} and \e{4}{17} cm$^{-3}$, n$^+$ contacts \e{1}{19} cm$^{-3}$.
+Oxide is 30 nm and the surface channel is 0.32 long. The active area ratio $A_{LV}/A_{HV}=1$ is assumed. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+The JFET neck needs independent doping. With a built-in potential of 3 V,
+$N_D=\e{1.5}{15}$ cm$^{-3}$ gives a one-sided depletion width of about $1.46\,\mic$,
+larger than the reconstructed half-width $a=0.61\,\mic$. The chosen
+$N_{\mathrm{ch}}$ instead gives a full-depletion potential $qN_{\rm ch} a^2/(2\varepsilon)\simeq12.15$ V,
+consistent with a normally-on neck at zero applied bias.
+
+\clearpage
+\section{Step 1. Electrostatics and boundary conditions}
+Gauss's law with \(\ve D=\varepsilon\ve E\) yields
+\begin{equation}
+\nabla\!\cdot(\varepsilon\nabla\psi)=-q(p-n+C),\qquad \ve E=-\nabla\psi .
+\label{eq:poisson}
+\end{equation}
+Each semiconductor has constant \(\varepsilon=\varepsilon_0\varepsilon_r\).
+The calculation assumes full ionization. A doping step in a single material preserves
+potential, normal displacement and normal carrier flux. Insulating and mirrored side boundaries
+have zero normal current and zero normal displacement.
+
+\emphblue{Ohmic contacts.}
+At terminal voltage \(V_b\), the reservoir fixes the electrochemical energies at \(-qV_b\).
+Use a common midgap reference with unbent band edges \(\pm qb(T)\).
+From \(n_b-p_b=C_b\) and \(n_bp_b=n_i^2\), obtain
+\begin{align}
+n_i^2&=N_CN_V\exp[-2b/\Vt], &
+n_b&=\tfrac12\left(C_b+\sqrt{C_b^2+4n_i^2}\right),\\
+p_b&=n_i^2/n_b, &
+\psi_b&=V_b+b+\Vt\ln(n_b/N_C).
+\label{eq:ohmic}
+\end{align}
+For a p-type reservoir evaluate the majority hole root first and use the product for $n_b$.
+
+\emphblue{MOS gate.}
+The oxide obeys \(\nabla\cdot(\varepsilon_{ox}\nabla\psi)=0\).
+Approximate its normal derivative by \((V_G+V_{\rm offset}-\psi_s)/t_{ox}\).
+Continuity of normal displacement gives
+\begin{equation}
+\varepsilon\partial_{\hat n}\psi=
+C_{ox}(V_G+V_{\rm offset}-\psi_s),\qquad C_{ox}=\varepsilon_{ox}/t_{ox}.
+\label{eq:mosbc}
+\end{equation}
+Carrier flux normal to this interface vanishes. The relative oxide permittivity is 3.9.
+The assumed work-function offsets are $+1.45$ V for SiC and $+0.45$ V for Si in the chosen gauge.
+The discretization puts the oxide and semiconductor half-cell capacitances in series.
+Explicit oxide charge and lateral fringing are omitted.
+
+\emphblue{Cascode circuit.}
+Ground the external source and high-voltage JFET gate. Drive the low-voltage Si MOSFET gate with 20 V.
+The JFET source and Si MOSFET drain share \(V_X\), giving
+\begin{equation}
+V_{GS,HV}=-V_X,\qquad V_{DS,HV}=400-V_X,\qquad V_{DS,LV}=V_X .
+\label{eq:cascode}
+\end{equation}
+Let $j=-W^{-1}\int \ve J\cdot\hat n\,\dif\ell$ be the inward port current per active area.
+For outward HV source current density \(j_{S,HV}^{\rm out}\), quasi-static node balance is
+\begin{equation}
+\frac{A_{LV}}{A_{HV}}\,j_{D,LV}(V_X,T_{LV})-j_{S,HV}^{\rm out}(V_X,T_{HV})=0 .
+\label{eq:kcl}
+\end{equation}
+The external 20 V drive acts on the Si MOS gate. The internal node biases the SiC junction.
+Each terminal is included in its device's current-conservation check.
+
+\clearpage
+\section{Step 2. Boltzmann transport and its moments}
+Use $s=+1$ for electrons and $s=-1$ for holes, with quasiparticle charge $q_s=-sq$.
+Take \(\mathcal H_s=\mathcal K_s(\ve k)+q b(T)-s q\psi\).
+Its velocity is \(\ve v_s=\hbar^{-1}\nabla_k\mathcal K_s\) and force
+\(\ve F_s=sq\nabla(\psi-sb)\). The semiclassical Boltzmann transport equation is
+\begin{equation}
+\partial_t f_s+\ve v_s\cdot\nabla_{\!r}f_s+
+\frac{\ve F_s}{\hbar}\cdot\nabla_{\!k}f_s=\mathcal C_s[f].
+\label{eq:bte}
+\end{equation}
+The phase-space measure includes spin and valley factors. For $g_v$ equivalent parabolic valleys,
+Gaussian integration of the thermal occupation gives
+$N_C=2g_v(m_{d,n}k_BT/2\pi\hbar^2)^{3/2}$ for density-of-states mass $m_{d,n}$.
+Use tabulated effective densities of states for numerical evaluation.
+
+\emphblue{Zeroth moment.}
+Write $c_s=\int f_s\dif\Gamma$ and $c_s\ve u_s=\int\ve v_s f_s\dif\Gamma$.
+Integrating \eqref{eq:bte} over $\ve k$ kills the force term by integration by parts.
+Momentum-relaxing collisions conserve particles. The remaining pair generation minus recombination gives
+\begin{equation}
+\partial_t c_s+\nabla\cdot(c_s\ve u_s)=G-R.
+\label{eq:continuity}
+\end{equation}
+Because \(\ve J_s=q_s c_s\ve u_s\),
+$\partial_t n=q^{-1}\nabla\cdot\ve J_n+G-R$ and
+$\partial_t p=-q^{-1}\nabla\cdot\ve J_p+G-R$.
+
+\emphblue{First moment.}
+For a parabolic band, multiply by $\hbar\ve k=m_s^*\ve v_s$ and integrate.
+The left-side force term becomes $-c_s\ve F_s$ because
+$\nabla_k(\hbar k_i)=\hbar\ve e_i$. Approximate the first collision moment by
+$-m_s^*c_s\ve u_s/\tau_s$. Then
+\begin{equation}
+\partial_t(m_s^*c_s\ve u_s)+
+\nabla\cdot\left(m_s^*\int\ve v_s\ve v_s f_s\dif\Gamma\right)
+=c_s\ve F_s-\frac{m_s^*c_s\ve u_s}{\tau_s}.
+\end{equation}
+Drop inertia and convective stress, and use isotropic Maxwellian pressure $P_s=c_s k_BT$.
+This gives $m_s^*c_s\ve u_s/\tau_s=c_s\ve F_s-\nabla(c_s k_BT)$.
+Substituting $\mu_s=q\tau_s/m_s^*$ into the definition of current yields
+\begin{align}
+\ve J_n&=q\mu_n\left[\nabla(n\Vt)-n\nabla(\psi-b)\right],\\
+\ve J_p&=-q\mu_p\left[\nabla(p\Vt)+p\nabla(\psi+b)\right].
+\label{eq:current}
+\end{align}
+For uniform $T$ and bandgap this reduces to
+$\ve J_n=q\mu_n n\ve E+qD_n\nabla n$ and
+$\ve J_p=q\mu_p p\ve E-qD_p\nabla p$, with $D_s=\mu_s\Vt$.
+At equilibrium these cancel to give $n\propto e^{\psi/\Vt}$ and $p\propto e^{-\psi/\Vt}$.
+Equilibrium Boltzmann populations alone give zero current everywhere.
+
+\clearpage
+\section{Step 3. High-field and thermal closures}
+At each thermal time solve \eqref{eq:poisson} with $\nabla\cdot\ve J_n=\nabla\cdot\ve J_p=0$.
+Transport is quasi-steady on the pulse scale. A 10 \mic\ drift layer crossed at $10^7$ cm/s
+takes 0.1 ns. The model uses Boltzmann statistics, lattice-temperature pressure and $G-R=0$.
+Kinetic hot-carrier transport, impact ionization, gate leakage, interface trap dynamics and
+quantum confinement are excluded. A phase-space BTE simulation would require a specified collision operator.
+
+\subsection*{Material coefficients}
+Use a doping-dependent low-field mobility and limit the high-field drift speed,
+\begin{align}
+\mu_{\rm bulk}(N,T)&=\mu_{\min}(T)+
+\frac{\max(\mu_{\max}(T),\mu_{\min}(T))-\mu_{\min}(T)}
+     {1+[|N|/N_{\rm ref}(T)]^\delta},\\
+\mu_{\rm low}^{-1}&=\mu_{\rm bulk}^{-1}+e^{-y/\ell_s}/\mu_{\rm surf}(T),\\
+\mu(F,T)&=\frac{\mu_{\rm low}}{1+\mu_{\rm low}|F|/v_{\rm sat}(T)},\\
+v_{\rm sat}(T)&=v_{\rm sat,300}(T/300\,\mathrm K)^{-0.40}.
+\label{eq:closure}
+\end{align}
+For SiC electrons, use $\mu_{\min,300}=40$, $\mu_{\max,300}=950$ cm$^2$/V s,
+$N_{\rm ref,300}=2\times10^{17}$ cm$^{-3}$ and $\delta=0.76$.
+Powers for $\mu_{\min}$, $\mu_{\max}$ and $N_{\rm ref}$ are $-0.5,-2.4,+1$~\cite{burin}.
+The surface term applies to electrons under MOS gates.
+Assume SiC/Si surface mobilities of 32/350 cm$^2$/V s at 300 K, temperature powers $-0.85/-1.2$
+and attenuation depths $0.024/0.028\,\mic$. The SiC value is in the range reported
+for inversion layers~\cite{surface}. Room-temperature SiC saturation velocities use
+drift-velocity measurements~\cite{velocity}. The temperature power is representative and is
+extrapolated through the pulse. The saturation field $F$ is the magnitude of the band force divided by $q$, in V/cm.
+For horizontal faces near the oxide, its transverse component is tapered by $1-e^{-y/(0.05\,\mic)}$.
+The electron scattering attributed to normal confinement is included through the surface mobility term.
+
+\begin{table}[ht]
+\centering\small
+\caption{Material inputs. The complete mobility tuples are listed in the appendix.}
+\begin{tabularx}{\linewidth}{@{}Ycc@{}}
+\toprule
+Parameter & 4H-SiC & Si \\
+\midrule
+$\varepsilon_r$ & 9.7 & 11.7 \\
+$N_{C,300},N_{V,300}$ ($10^{19}$ cm$^{-3}$) & 1.69, 2.50 & 2.80, 1.04 \\
+$E_{g0},\alpha_g,\beta_g$ (eV, eV/K, K) & 3.272, \e{6.50}{-4}, 1300 & 1.170, \e{4.73}{-4}, 636 \\
+$v_{\rm sat,300}$, electrons/holes ($10^7$ cm/s) & 1.47, 0.69 & 1.05, 0.81 \\
+$\kappa_{300}$ (W/cm K), temperature power & 3.00, $-1.26$ & 1.48, $-1.30$ \\
+Mass density (g/cm$^3$) & 3.21 & 2.33 \\
+Molar mass (g/mol) & 40.0962 & 28.0855 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Band edges use $E_g(T)=E_{g0}-\alpha_g T^2/(T+\beta_g)$, with a symmetric
+midgap split and $N_C,N_V\propto T^{3/2}$~\cite{burin,ayalew}.
+The SiC conductivity slope follows measurements~\cite{wei}. The conductivity prefactor is
+an effective isotropic value. None of these parameters is fitted to the Fig.~8 current colors.
+
+\clearpage
+\subsection*{Lattice energy during the short circuit}
+Fourier flux \(\ve q_h=-\kappa\nabla T\) and conservation of energy give
+\begin{equation}
+\partial_t H(T)=\nabla\cdot[\kappa(T)\nabla T]+Q_L,\qquad
+\frac{\dif H}{\dif T}=C_V(T),\qquad Q_L=(\ve J_n+\ve J_p)\cdot\ve E .
+\label{eq:heat}
+\end{equation}
+The local electrical work approximates transfer of energy to the lattice. Carrier heat flux and
+contact Peltier heating are outside this source approximation.
+The volumetric heat capacity \(C_V=\rho_m c_p(T)\) uses NIST solid-phase Shomate data~\cite{nistSIC,nistSI}.
+Each thermal domain extends to a depth of $120\,\mic$ and starts at $T_0=298.15$ K.
+Use $T=T_0$ at the back plane and adiabatic top and sides. The cascode dies have independent modeled thermal paths.
+The numerical time step is backward for conduction and lagged for the electrical source.
+After each step the electrical PDEs and floating node are solved at the new temperature.
+
+\section{Step 4. Conservative numerical solution}
+Integrate \eqref{eq:poisson} over each cell of a nonuniform, interface-aligned rectangular mesh.
+A face with area per unit $z$ of $A_f$ and centre separation $d$ contributes
+$\varepsilon(A_f/d)(\psi_j-\psi_i)$ to the outward gradient integral.
+The sum equals $-q(p_i-n_i+C_i)\Delta A_i$.
+
+For the electron flux along a face, freeze $\mu_n$ and face $V_{T,f}$ and approximate $\xi_n=\psi-b$ as affine.
+Let $\Theta_n=n\Vt$ and $a_f=(\xi_{n,j}-\xi_{n,i})/V_{T,f}$.
+Constant edge current in \eqref{eq:current} implies
+\[
+\frac{J_{n,i\to j}}{q\mu_n}=\frac{\dif\Theta_n}{\dif\ell}-\frac{a_f}{d}\Theta_n.
+\]
+Multiply by $e^{-a_f\ell/d}$ and integrate over $0\le\ell\le d$ to obtain
+\[
+e^{-a_f}\Theta_{n,j}-\Theta_{n,i}
+=\frac{J_{n,i\to j}}{q\mu_n}\,d\frac{1-e^{-a_f}}{a_f}.
+\]
+Rearranging and repeating for holes gives the Scharfetter--Gummel fluxes~\cite{sg},
+\begin{align}
+J_{n,i\to j}&=\frac{q\mu_n}{d}\left[B(a_f)\Theta_{n,j}-B(-a_f)\Theta_{n,i}\right],
+&B(a)&=\frac{a}{e^a-1},\\
+J_{p,i\to j}&=\frac{q\mu_p}{d}\left[B(a_{p,f})\Theta_{p,i}-B(-a_{p,f})\Theta_{p,j}\right],
+&a_{p,f}&=\frac{(\psi+b)_j-(\psi+b)_i}{V_{T,f}}.
+\label{eq:sg}
+\end{align}
+Each internal face contributes equal and opposite fluxes to its two cells. The solver starts
+at equilibrium, ramps the gate at zero drain and then raises the drain voltage. A damped
+coupled Newton solve uses $[\psi,\ln(n/N_0),\ln(p/N_0)]$ with $N_0=10^{16}$ cm$^{-3}$.
+Log-sum-exp continuity residuals retain very small minority densities at high reverse bias.
+To discretize heating, integrate $J_fE_f$ on the two adjoining half-prisms, preserving the discrete electrical work.
+
+\clearpage
+\section{Reconstructed current-density maps}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{Figure8_Current_Density.pdf}
+\caption{Computed maps at \(4\,\microsec\). Dashed lines mark the cuts in Fig.~\ref{fig:cuts}.
+Rings identify the highest fixed-window mean in the channel-exit or neck region.
+The MOSFET plot is cropped at $6\,\mic$ to follow the reference panel.
+The low-voltage Si inset uses depth from its own top surface.}
+\label{fig:maps}
+\end{figure}
+\IfFileExists{computed_results.tex}{\OverviewResults}{}
+
+\emphblue{SiC MOSFET.}
+The gate supplies the normal field that confines inversion electrons. For slowly varying normal
+quasi-Fermi potential and temperature, the normal component of \eqref{eq:current} gives
+$n(y)\simeq n_s\exp(-y/\lambda_T)$, where $\lambda_T=\Vt/|E_\perp|$.
+The lateral current $I'=\int |J_x|\,\dif y$ per unit stripe depth passing through a layer
+of thickness $\lambda_T$ corresponds to local density of order $I'/\lambda_T$.
+At the drain-side end of the channel, the current turns toward the access and drift regions.
+A single-cell classical inversion value is sensitive to mesh size, quantum confinement and
+degeneracy. The fixed-area average and the channel sheet current give measurements of the numerical crowding at explicit scales.
+
+\emphblue{High-voltage SiC JFET.}
+At a p$^+$/n gate, integrate $\dif E_\perp/\dif x=qN_{\rm ch}/\varepsilon$ using $E_\perp=0$
+at the neutral edge in a one-sided depletion approximation. The potential difference is
+\begin{equation}
+V_{bi}+V_R=\frac{qN_{\rm ch}w^2}{2\varepsilon},\qquad
+w=\sqrt{\frac{2\varepsilon(V_{bi}+V_R)}{qN_{\rm ch}}}.
+\label{eq:depletion}
+\end{equation}
+Two equivalent gates leave a neutral width $2(a-w)$ for $w<a$. A vertical current
+through that width gives $|J_y|\sim I'/[2(a-w)]$. The opposite depletion regions put the
+constriction near $x=W/2$. Current compresses toward the centre as $V_R$ rises down the neck,
+then spreads in the drift layer. The numerical solution uses continuous carrier densities across the transition.
+
+\clearpage
+\section{Comparison with the published colors}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{Figure8_Current_Cuts.pdf}
+\caption{Selected non-contact cuts. Open circles estimate current density from the raster colors of Wu et al.~\cite{wu}.
+Downward triangles mark the reported display floor. The model line is displayed with a floor of $1\,\unitJ$.}
+\label{fig:cuts}
+\end{figure}
+The digitizer uses the printed powers of ten to calibrate the vertical position of saturated
+legend swatches. It samples a median $3\times3$ pixel group at each coordinate and matches its
+RGB to the nearest swatch. Overprints and unmatched pixels are excluded.
+Legend binning, image compression and registration limit the extracted values.
+The MOSFET line samples the drain-side access away from the very thin surface layer.
+The JFET line traverses the neck just below the nominal gate ends. The Si panel uses local depth.
+\IfFileExists{computed_results.tex}{\CutResults}{}
+
+\section{Numerical audit}
+\IfFileExists{computed_results.tex}{\AuditResults}{}
+
+\clearpage
+\section{Transient and physical limits}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{Figure8_Pulse.pdf}
+\caption{Current and temperature after an ideal electrical step. Equal modeled active areas give the same
+normalized terminal current in the two cascode dies.}
+\label{fig:transient}
+\end{figure}
+\IfFileExists{computed_results.tex}{\TransientResults}{}
+
+The current-density comparison applies to the specified cell reconstruction. Converting normalized
+drain current to package amperes requires active die areas. Predicting absolute junction temperature requires
+the turn-on waveform, die attach, thermal contact geometry and transient thermal impedance.
+The Si die in this model heats only from its own small voltage drop. The paper's Fig.~9 shows a much
+hotter LV die. The unknown thermal boundaries, thermal coupling and model geometry preclude a direct thermal reproduction.
+Unreported work functions, interface charges and high-temperature transport parameters also limit quantitative accuracy.
+A direct kinetic transport treatment would require a band model and collision kernels for phonons,
+ionized impurities and surface scattering. This calculation predicts conducting-state maps under the stated closures.
+
+\clearpage
+\appendix
+\section{Implementation inputs and reproduction}
+Doping mobility tuples use \(\{\mu_{\min,300},\mu_{\max,300},N_{\rm ref,300},\delta,
+\gamma_{\min},\gamma_{\max},\gamma_N\}\), where each \(\gamma\) is a power of \(T/(300\,\mathrm K)\).
+{\small
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Carrier model & $\mu_{\min}$ & $\mu_{\max}$ & $N_{\rm ref}$ (cm$^{-3}$) & $\delta$ & $\gamma_{\min}$ & $\gamma_{\max}$ & $\gamma_N$ \\
+\midrule
+SiC electron & 40 & 950 & $2.0\times10^{17}$ & .76 & $-.5$ & $-2.4$ & 1 \\
+SiC hole & 15 & 115 & $1.0\times10^{18}$ & .70 & $-.5$ & $-2.2$ & 0 \\
+Si electron & 52 & 1417 & $9.68\times10^{16}$ & .68 & $-.5$ & $-2.2$ & 0 \\
+Si hole & 45 & 470 & $2.23\times10^{17}$ & .70 & $-.5$ & $-2.2$ & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+}
+The archive contains finite-volume fields in CSV and NPZ, terminal histories, numerical
+checks and plotting code. The NPZ files preserve the nonuniform cell boundaries.
+The supplied source PDF is needed only to regenerate the published-color cuts.
+\begin{verbatim}
+python fig8_run.py --output runs/base
+python fig8_plot.py --run runs/base --output figures \
+    --pdf /path/to/306433539.pdf
+pdflatex SiC_Figure8_Derivation.tex
+pdflatex SiC_Figure8_Derivation.tex
+\end{verbatim}
+
+\subsection*{Exact relaxation-time check at uniform field}
+For steady, spatially homogeneous transport with a constant force and a constant
+relaxation time, the equation reduces to
+\(\ve F_s\cdot\nabla_k f_s/\hbar=(f_{s,0}-f_s)/\tau_s\).
+Along the backward characteristic it has the bounded solution
+\[
+f_s(\ve k)=\int_0^\infty e^{-u} f_{s,0}
+\left(\ve k-\frac{\tau_s u}{\hbar}\ve F_s\right)\,\dif u .
+\]
+To verify it, differentiate the shifted \(f_{s,0}\) with respect to \(u\) and integrate by parts.
+The normalization follows from translation invariance.
+With parabolic velocity, the shifted first moment is the equilibrium moment plus
+\(\tau_su \ve F_s/m_s^*\), and \(\int_0^\infty u e^{-u}\dif u=1\).
+Thus \(\ve u_s=\tau_s\ve F_s/m_s^*\), exactly the uniform-density, low-field result of
+\eqref{eq:current}. Constant-\(\tau_s\) relaxation gives a velocity linear in field at all fields.
+Equation~\eqref{eq:closure} supplies the separate empirical high-field limit.
+
+\emphblue{Limiting cases and units.}
+At zero bias and uniform $T$, $\Theta_n\propto e^{\psi/\Vt}$ and
+$\Theta_p\propto e^{-\psi/\Vt}$. The identity $B(-a)=e^aB(a)$ gives
+zero numerical flux face by face. With uniform carrier density, $B(-a)-B(a)=a$
+recovers the pure drift sign and magnitude for either polarity.
+At low field \eqref{eq:closure} gives $\mu\to\mu_{\rm low}$, and at high field
+$\mu|F|\to v_{\rm sat}$. With zero heat input, $T_0$ solves all thermal conditions.
+The Poisson source is C/cm$^3$, $q\mu\nabla(n\Vt)$ is A/cm$^2$, and
+$\ve J\cdot\ve E$ and $\partial_tH$ are both W/cm$^3$.
+
+
+\clearpage
+\begin{thebibliography}{10}
+\bibitem{wu}
+R. Wu, S. N. Agbo, S. Mendy, E. Bashar, S. Jahdi, J. Ortiz Gonzalez and O. Alatise,
+\emph{Measurement and simulation of short circuit current sharing under parallel connection: SiC MOSFETs and SiC Cascode JFETs},
+Microelectronics Reliability, vol. 126, 114271, 2021.
+\href{https://doi.org/10.1016/j.microrel.2021.114271}{doi:10.1016/j.microrel.2021.114271}.
+
+\bibitem{burin}
+J. Burin, P. Gaggl, S. Waid, A. Gsponer and T. Bergauer,
+\emph{TCAD Parameters for 4H-SiC: A Review}, arXiv:2410.06798.
+\href{https://arxiv.org/abs/2410.06798}{arxiv.org/abs/2410.06798}.
+
+\bibitem{ayalew}
+T. Ayalew, \emph{SiC Semiconductor Devices: Technology, Modeling, and Simulation},
+TU Wien doctoral dissertation, 2004.
+\href{https://www.iue.tuwien.ac.at/phd/ayalew/}{TU Wien online text}.
+
+\bibitem{surface}
+Q. Wang, N. Donato, K. Mikami, T. Kimoto and F. Udrea,
+\emph{Physical insight into the n-channel mobility in 4H-SiC MOSFETs with different post-oxidation annealing steps based on experiment},
+ICSCRM, 2026.
+\href{https://api.repository.cam.ac.uk/server/api/core/bitstreams/75b3cab3-0903-4da4-8233-9dc579eaf447/content}{Cambridge repository}.
+
+\bibitem{velocity}
+A. Gsponer et al., \emph{Extraction of electron and hole drift velocities in thin 4H-SiC PIN detectors using high-frequency readout electronics},
+Sensors, vol. 25, 7196, 2025.
+\href{https://doi.org/10.3390/s25237196}{doi:10.3390/s25237196}.
+
+\bibitem{wei}
+R. Wei et al., \emph{Thermal conductivity of 4H-SiC single crystals},
+Journal of Applied Physics, vol. 113, 053503, 2013.
+\href{https://doi.org/10.1063/1.4790134}{doi:10.1063/1.4790134}.
+
+\bibitem{nistSIC}
+NIST Chemistry WebBook, SRD 69, \emph{Silicon carbide}. Solid-phase $\alpha$-SiC Shomate coefficients.
+\href{https://webbook.nist.gov/cgi/cbook.cgi?ID=C409212\&Type=JANAFS\&Units=SI}{NIST SiC data}.
+
+\bibitem{nistSI}
+NIST Chemistry WebBook, SRD 69, \emph{Silicon}. Solid-phase Shomate coefficients.
+\href{https://webbook.nist.gov/cgi/cbook.cgi?ID=C7440213\&Type=JANAFS\&Units=SI}{NIST Si data}.
+
+\bibitem{sg}
+D. L. Scharfetter and H. K. Gummel,
+\emph{Large-signal analysis of a silicon Read diode oscillator},
+IEEE Transactions on Electron Devices, vol. 16, pp. 64--77, 1969.
+\href{https://doi.org/10.1109/T-ED.1969.16566}{doi:10.1109/T-ED.1969.16566}.
+\end{thebibliography}
+\end{document}

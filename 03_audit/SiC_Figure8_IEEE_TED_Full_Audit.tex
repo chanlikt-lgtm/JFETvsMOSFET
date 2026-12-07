@@ -1,0 +1,242 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=.78in,top=.83in,bottom=.76in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,tabularx,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{HTML}{142941}
+\definecolor{muted}{HTML}{476176}
+\definecolor{pale}{HTML}{EAF1F6}
+\definecolor{rust}{HTML}{9A4337}
+\hypersetup{pdftitle={Full audit of the 4H-SiC Figure 8 reconstruction}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\tabcolsep}{6pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\renewcommand{\arraystretch}{1.14}
+\setcounter{secnumdepth}{1}
+\renewcommand{\theequation}{A\arabic{equation}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{navy}4H-SiC Figure 8 reconstruction}
+\fancyhead[R]{\sffamily\small\color{muted}TECHNICAL AUDIT}
+\fancyfoot[L]{\sffamily\small\color{muted}6 December 2026}
+\fancyfoot[R]{\sffamily\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\um}{\ensuremath{\,\mu\mathrm{m}}}
+\newcommand{\us}{\ensuremath{\,\mu\mathrm{s}}}
+\newcommand{\Celsius}{\ensuremath{\,{}^\circ\mathrm{C}}}
+\newcommand{\Junit}{\ensuremath{\,\mathrm{A/cm^2}}}
+\newcommand{\unitd}{\ensuremath{\,\mathrm{cm^{-3}}}}
+\newcommand{\mref}[1]{manuscript #1}
+\newcommand{\tabnote}[1]{{\par\vspace{2pt}\small\color{muted}#1\par}}
+\newcommand{\finding}[2]{\textcolor{rust}{\textbf{#1}}\enspace\textbf{#2}}
+\begin{document}
+
+\vspace*{3pt}
+{\sffamily\bfseries\fontsize{28}{32}\selectfont\color{navy} Full audit of the 4H-SiC\\[-1pt]
+Figure 8 reconstruction\par}
+\vspace{5pt}
+{\large\color{muted} Poisson--Boltzmann-moment transport, electrothermal solver,\\ and comparison with the published maps\par}
+\vspace{4pt}
+\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{3pt}\textbf{Review decision.} The calculation reproduces the two main current-crowding locations and the released Python results. Major revision is warranted for a quantitative comparison with the original short-circuit simulation. At 4\us{} the reconstructed SiC peak lattice temperatures are approximately 242\Celsius{} and 124\Celsius{} lower than the values read from Wu et al.'s Fig.~7.\vspace{3pt}}}
+
+\section*{Findings}
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.29\linewidth}X r@{}}
+\toprule
+Severity and location & Finding & Page\\
+\midrule
+Major M1, \mref{Fig.~2 and Table III} & The JFET ratio uses 15 of 91 coordinates. A two-pixel registration change gives ratios of 0.72--0.96. The LV depth origin needs correction. & \pageref{sec:raster}\\
+Major M2, \mref{\S III-C and Fig.~3} & Temperature ordering agrees with Wu et al. The absolute temperatures and current turn-on waveform differ materially. & \pageref{sec:thermal}\\
+Major M3, \mref{\S II and Tables I, IV} & The imputed JFET neck doping dominates the drain-current uncertainty in the tested input ranges. Device geometry and the area ratio need provenance. & \pageref{sec:inputs}\\
+Major M4, \mref{Eqs.~(2), (8)--(10)} & The classical carrier-density closure is strained in SiC MOS inversion and fails its dilute limit in the LV inversion peak. & \pageref{sec:inputs}\\
+Moderate N1, \mref{\S IV-B} & The raw MOS peak and the isothermal JFET current are mesh-sensitive. The reported integrated metrics are more stable in the full-pulse comparison. & \pageref{sec:numerics}\\
+Moderate N2, manuscript package & IEEEtran source builds. Author information and a unified code/data manifest are outstanding. & \pageref{sec:release}\\
+\bottomrule
+\end{tabularx}\par}
+
+\section*{Nomenclature}
+{\small
+\begin{tabularx}{\linewidth}{@{}p{.23\linewidth}X@{}}
+\toprule
+$x,y,W$ & Lateral position, depth from each local surface, and modeled stripe width ($\mu$m unless indicated).\\
+$q,\psi,\mathbf E,V_T,b$ & Positive elementary charge, potential (V), field (V/cm), $k_BT/q$ (V), and $E_g/(2q)$ (V).\\
+$n,p,C,N_C,N_V$ & Electron, hole, net ionized dopant, and effective density-of-states densities (cm$^{-3}$).\\
+$\mathbf J_s,j_D,J_{\mathrm{win}}$ & Conventional species current, area-normalized drain current, and maximum fixed-area mean of $|\mathbf J|$ (A/cm$^2$).\\
+$T,H,\kappa,Q_L,V_X$ & Lattice temperature (K), enthalpy density (J/cm$^3$), conductivity (W/cm K), heat source (W/cm$^3$), and floating-node bias (V).\\
+\bottomrule
+\end{tabularx}\par}
+
+\newpage
+\section{Current-density comparison with Wu et al.}\label{sec:raster}
+\finding{M1}{The published neck ratio is conditional on a narrow subset.}
+The attachment compares its Fig.~2 with three cuts through Wu et al.'s Fig.~8. The external maps are finite-element simulation outputs at a 400 V dc link, 20 V external gate drive, and 4\us{}. The reference's experiments measure terminal characteristics in separate figures. The mapped current and temperature fields are simulation observables.~\cite{wu}
+
+I regenerated the cut pairs from the two embedded rasters. The procedure registers the physical coordinates to raster pixels, takes a median RGB value over $3\times3$ pixels, matches it to the printed swatches, and compares the two maps above the respective display thresholds. With $e_i=\log_{10}(J_{\mathrm{sim},i}/J_{\mathrm{ref},i})$, the table gives $10^{\operatorname{median}(e_i)}$ and $\operatorname{median}(|e_i|)$. Moving the raster sample by each of $-2,-1,0,1,2$ pixels per axis gives the registration ranges below.
+
+\begin{tabularx}{\linewidth}{@{}X r r r r@{}}
+\toprule
+Cut in \mref{Fig.~2} & Pairs / coordinates & Median ratio & Median $|e_i|$ & Shifted ratios\\
+\midrule
+SiC MOS access, $x=4.45\um$ & $73/75$ & 0.696 & 0.157 & 0.696--0.700\\
+HV JFET neck, $y=4.18\um$ & $15/91$ & 0.860 & 0.071 & 0.724--0.960\\
+LV Si drift, $x=1.49\um$ & $61/61$ & 1.382 & 0.141 & 1.3818--1.3820\\
+LV Si, surface-origin check & $59/61$ & 1.388 & 0.142 & 1.386--1.388\\
+\bottomrule
+\end{tabularx}
+\tabnote{Errors are in decades. The same comparison rule is used for each shift. These deterministic sensitivity ranges reflect registration only.}
+
+\begin{center}
+\includegraphics[width=.96\linewidth]{figures/neck_cut_audit.pdf}\par
+\end{center}
+\vspace{-4pt}
+\tabnote{Fig.~A1. The released JFET cut aligns the central constriction. Of 91 samples, 72 reference samples are assigned to the display floor and four further finite-color samples are omitted because the reconstruction is below its comparison floor. The RMS log error for the 15 retained pairs is 0.320 decade.}
+
+\textbf{Registration correction.} In the 613-by-594 pixel JFET/LV raster the released LV cut uses row 386.5 as $y=0$. At the comparison abscissa the visible LV semiconductor top is about row 414. That shift is about $1.26\um$ at 21.74 px/$\mu$m. The change in the median is small on this weakly varying drain-side cut. The nominal depth coordinate still needs to be corrected and documented. At the HV JFET cut the same two-pixel vertical perturbation is about $0.092\um$.
+
+\textbf{Revision evidence.} Retain the SiC hotspot-location agreement. Report sample counts, floor and uncertain classes, a neck-width or lateral-spread metric, and the registration ranges next to the ratios. The code rejects weakly saturated or poorly matched pixels. Explicit text masks would make the exclusion of overprinted labels auditable. The highest labeled decade in Fig.~8 is $10^5$\Junit{}, so the SiC MOS window value of $4.26\times10^5$\Junit{} calls for raw reference fields to quantify its amplitude error.~\cite{wu}
+
+\newpage
+\section{Device inputs and transport validity}\label{sec:inputs}
+\finding{M3}{Reference inputs are only partly specified.}
+Table~1 in Wu et al. supplies SiC drift thickness and doping, the SiC contact dopings, p-body or gate doping, channel lengths, and the SiC gate oxide thickness. The reconstruction chooses the neck and extension profiles, the gate-contact geometry, the LV device inputs, active-area ratio, gate offsets, and thermal domain. The reconstructed JFET contacts occupy surface strips at $y=0$. The published JFET cross-section visibly locates the gate metal near $y\simeq2.7\um$. The simulated gate current of about $5\times10^{-11}$\Junit{} at 4\us{} bounds its contribution to circuit current in the baseline. Equivalence of the local potential near the two contact geometries requires a separate check.~\cite{wu}
+
+\textbf{Depletion check on \mref{Eq.~(14)}.}
+Use $z$ measured inward from one junction into the n neck. In the depleted region, $\mathrm d E_z/\mathrm dz=qN_{\rm ch}/\epsilon$ and $E_z(w)=0$, so $E_z(z)=qN_{\rm ch}(z-w)/\epsilon$. The potential drop is $-\int_0^w E_z\,\mathrm dz=qN_{\rm ch}w^2/(2\epsilon)$. For $a=0.61\um$, $N_{\rm ch}=3.5\times10^{16}$\unitd{} and $\epsilon=9.7\epsilon_0$, pinching two symmetric depletion zones together requires $V_{\rm bi}+V_{\rm R}=12.15$ V in this planar estimate. At 3 V the one-sided widths are $0.303\um$ in the assumed neck and $1.464\um$ at the published drift doping. Finite $p^+$ depletion at $N_A=10^{19}$\unitd{} multiplies the n-side width by $\sqrt{N_A/(N_A+N_{\rm ch})}=0.9983$. The voltage entering this estimate is the local junction drop.
+
+\textbf{Sensitivity at the saved 4\us{} temperatures.} I varied one input at a time and re-solved Poisson, transport and, for the cascode, node balance. The chosen excursions are perturbations of the baseline values. The electrical response is conditional on the saved temperatures.
+
+\begin{tabularx}{\linewidth}{@{}X r r r@{}}
+\toprule
+Varied input & Low / nominal / high & $j_D$ at low / high & Change from baseline\\
+\midrule
+JFET $N_{\rm ch}$ multiplier & $0.8/1/1.2$ & $964/1946$ & $-33.4\%/+34.4\%$\\
+$A_{\rm LV}/A_{\rm HV}$, HV current & $0.5/1/2$ & $1352/1497$ & $-6.6\%/+3.4\%$\\
+SiC MOS surface mobility multiplier & $0.7/1/1.3$ & $1534/1806$ & $-10.0\%/+5.9\%$\\
+\bottomrule
+\end{tabularx}
+\tabnote{$j_D$ in A/cm$^2$. In the area sweep, changing the area ratio from 0.5 to 2 moves $V_X$ from 0.801 to 0.199 V and the LV current density from 2704 to 748 A/cm$^2$. The HV JFET neck window spans $1.96$--$2.72\times10^4$ A/cm$^2$ in the doping sweep.}
+
+\finding{M4}{Test the dilute-carrier assumption at the inversion peak.}
+In the baseline field, $n/N_C$ at the single-cell peak of $|\mathbf J|$ is 0.282 in the SiC MOSFET, $3.48\times10^{-4}$ in the HV JFET, and 2.02 in the LV MOSFET. The maximum LV ratio anywhere is 2.64. Maxwell--Boltzmann statistics require $n/N_C\ll1$. A Fermi--Dirac charge and diffusion closure, coupled to an inversion-layer treatment, is needed to support device-level peak-density predictions. The stripe-integrated SiC MOS sheet current of $0.852$ A/cm is a less local observable. It is the signed lateral flux integrated over the top $0.10\um$ at $x=2.894\um$.
+
+\textbf{Parameter traceability.} Give the orientation, source and applicable range for each parameter set. The cited [5] SiC saturation speeds are room-temperature bulk measurements along the $c$ axis. The model also applies them in the lateral channel with empirical field and temperature corrections. Reference [4] is a conference poster supporting the order of magnitude of surface mobility. The code accepts these model inputs directly, and the audited run uses the released values throughout.~\cite{gsponer,wang,burin}
+
+\newpage
+\section{Electrothermal comparison at the end of the pulse}\label{sec:thermal}
+\finding{M2}{The peak-temperature gap is much larger than the tested discretization changes.}
+I read the current and temperature traces from Wu et al.'s Fig.~7 at 4\us{} using its separate left and right axes. The plotted temperature resolution is about 4.26\Celsius{} per pixel. Reading uncertainty is several pixels, so the comparison is approximate. The reference thermal contours in Fig.~9 have upper legend labels of 1087\Celsius{} and 710\Celsius{} for the MOSFET and HV JFET panels. In the shared JFET/LV panel, the LV field occupies the lowest display color. The draft correctly leaves that LV peak unresolved.~\cite{wu}
+
+\begin{tabularx}{\linewidth}{@{}X r r r r@{}}
+\toprule
+Device & Model peak & Fig.~7 peak & Model minus Fig.~7 & End / peak current\\
+\midrule
+SiC MOSFET & $801\Celsius$ & $\sim1043\Celsius$ & $\sim-242\Celsius$ & $0.371/0.429$\\
+HV SiC JFET & $566\Celsius$ & $\sim689\Celsius$ & $\sim-124\Celsius$ & $0.305/0.376$\\
+\bottomrule
+\end{tabularx}
+\tabnote{Temperature is the spatial peak at 4\us{}. Current fractions are model / reference, normalized to each waveform's own peak. The reference gives about 53 A and 38 A at 4\us{}. Comparing in amperes requires the device areas.}
+
+\begin{center}
+\includegraphics[width=.97\linewidth]{figures/waveform_audit.pdf}\par
+\end{center}
+\vspace{-3pt}
+\tabnote{Fig.~A2. Lines are the fresh run. Diamonds are values read from the published finite-element waveforms. The reference current rises to a maximum near 0.90 and 0.67\us{} in the MOS and cascode cases. The reconstructed current starts at the cold biased solution and decreases from time zero.}
+
+\textbf{Power and boundary conditions.} The applied 400 V step, 298.15 K initial temperature, adiabatic top and sides, independent die thermal domains and 120\um{} isothermal back plane define the simulated pulse. At 4\us{}, only 0.018\% and 0.027\% of cumulative model heating has crossed the back planes in the two SiC solves. Waveform, local heating, material and chip geometry all enter the comparison. The cited $T^{-1.26}$ conductivity dependence is for transport normal to the $c$ axis, measured up to about 600\Celsius{}. Its isotropic use at $801\Celsius{}$ is an extrapolation.~\cite{wei}
+
+\textbf{Electrical work is an approximate lattice source.} With dc continuity, $\int \mathbf J\cdot\mathbf E\,\mathrm dA/W$ reduces to $-\int_{\partial\Omega}\psi J_{\rm out}\,\mathrm d\ell/W$. Terminal power uses the applied reservoir voltages in place of $\psi$. Their pulse energies differ by under 0.02\% in this run. This agreement checks total work. Locally $Q_L=\mathbf J\cdot\mathbf E$ omits carrier heat flux and thermoelectric exchange. In the LV device the integral of the negative source magnitude at 4\us{} is 30\% of its positive part. The location of lattice heating therefore warrants more scrutiny than the heat-balance residual alone. The peak lattice locations in the reconstructed two SiC domains are near $(4.92,2.08)\um$ and $(1.58,5.75)\um$, displaced from the corresponding $|\mathbf J|$ peaks.~\cite{wachutka}
+
+\newpage
+\section{Governing equations and boundary-condition checks}\label{sec:pde}
+\textbf{Electrostatics and contacts, \mref{Eqs.~(1)--(4)}.} With $\mathbf D=-\epsilon\nabla\psi$ and $\rho=q(p-n+C)$, Gauss's law gives $-\nabla\cdot(\epsilon\nabla\psi)=\rho$. An abrupt dopant step is a volume charge discontinuity. Integrating across a pillbox gives continuous normal $\mathbf D$ for zero interface sheet charge. At an ohmic reservoir, $n_b-p_b=C_b$ and $n_bp_b=n_i^2$. Substituting $p_b=n_i^2/n_b$ gives the quadratic $n_b^2-C_b n_b-n_i^2=0$. The positive root and the Boltzmann reservoir law yield $\psi_b=V_b+b+V_T\ln(n_b/N_C)$.
+
+Across a thin charge-free oxide, $\partial_{\hat n}\psi_{\rm ox}=(V_G+V_{\rm off}-\psi_s)/t_{\rm ox}$ for the outward normal from the semiconductor. Displacement continuity then gives the manuscript Robin condition. With charge held fixed, the homogeneous perturbation $u$ obeys $\int\epsilon|\nabla u|^2+\int_{\rm ox}C_{\rm ox}u^2=0$, so $u=0$ by the pinned ohmic boundaries. This establishes uniqueness for that Poisson subproblem. The checked nonlinear solution follows a continuation branch. Its physical branch selection remains an assumption for the coupled problem.
+
+The cascode KCL uses $A_{\rm LV}j_{D,\rm LV}=A_{\rm HV}j_{S,\rm HV}^{\rm out}$. The HV gate is referenced to external ground, and $V_X$ is the HV source and LV drain. At 4\us{} the solution gives $V_X=0.397742$ V, $V_{GS,\rm HV}=-0.397742$ V and $V_{DS,\rm HV}=399.602258$ V. State the insulating top segments outside the contacted or oxide faces explicitly. The code sets these segments to zero normal electric displacement and carrier flux by omitting their fluxes.
+
+\textbf{BTE moments, \mref{Eqs.~(5)--(9) and (15)}.} Put $s=+1$ for electrons and $s=-1$ for holes, $q_s=-sq$, and $\xi_s=\psi-sb$. The parabolic-band Hamiltonian gives $\mathbf F_s=sq\nabla\xi_s$. For the zeroth moment the $\mathbf k$-surface term vanishes. For the first moment, integration by parts uses $\nabla_{\mathbf k}(\hbar\mathbf k)=\hbar\mathbf I$ and yields $-c_s\mathbf F_s$ on the streaming side. A relaxation time $\tau_s$ gives momentum loss $-m_s^*c_s\mathbf u_s/\tau_s$. Neglecting inertia and convective momentum flux and using the local lattice temperature for the isotropic carrier pressure gives
+\begin{align}
+ \frac{m_s^* c_s\mathbf u_s}{\tau_s} &= c_s\mathbf F_s-\nabla(c_s k_BT),\\
+ \mathbf J_s=q_sc_s\mathbf u_s&=q\mu_s\left[s\nabla(c_sV_T)-c_s\nabla\xi_s\right],\qquad
+ \mu_s=q\tau_s/m_s^* .
+\end{align}
+At constant $T$ this gives electron diffusion $+qD_n\nabla n$, hole diffusion $-qD_p\nabla p$, and drift along $\mathbf E$ for both conventional currents. Eq.~(15) follows by integrating the uniform steady BTE backward on a characteristic with survival weight $e^{-u}$. The shifted equilibrium has constant density and average shift $\tau_s\mathbf F_s/m_s^*$ because $\int_0^\infty u e^{-u}\,\mathrm du=1$. State explicitly that the equilibrium in the relaxation term has the same density when using the number-conserving limit. The high-field law and surface scattering in Eq.~(10) are prescribed closures. The pulse solver evolves $T$ and solves the reduced steady transport system at each time.
+
+\textbf{Space discretization, \mref{Eqs.~(12)--(13)}.} On face $i\to j$, use $\Theta=c_sV_T$ and $a=s\Delta\xi_s/V_{T,f}$. The scalar ODE is $\Theta'-(a/d)\Theta=J_s/(sq\mu_s)$. Multiplication by $e^{-a\ell/d}$ and integration give
+\begin{equation}
+ J_{s,i\to j}=\frac{s q\mu_s}{d}\bigl[B(a)\Theta_j-B(-a)\Theta_i\bigr],\qquad B(a)=\frac{a}{e^a-1}.
+\end{equation}
+The opposite sign in the definition of $a$ gives the hole formula in the draft. $B(-a)=e^aB(a)$ gives zero flux for a Boltzmann-equilibrium face. $B(-a)-B(a)=a$ gives uniform-density drift, and $B(0)=1$ gives ordinary centered diffusion. The flux units are $(\mathrm C)(\mathrm{cm^2/Vs})(\mathrm V/\mathrm{cm^3})/\mathrm{cm}=\mathrm{A/cm^2}$.~\cite{sg}
+
+\newpage
+\section{Numerical verification and resolution sensitivity}\label{sec:numerics}
+\textbf{Fresh execution.} The released Python solver reproduced the archived 0.20\us{} baseline on 66-by-76, 56-by-91, and 42-by-45 electrical cell grids. Over 21 samples, the largest drain-density difference from the archive was $6.9\times10^{-8}$\Junit{}. The endpoint densities were $1704.9513$, $1447.7873$, and $1447.7873$\Junit{}. The released equilibrium check topped out at $7.05\times10^{-8}$\Junit{} in terminal current. My independent sums used the saved face currents, cell charges, temperatures, and applied biases.
+
+\begin{tabularx}{\linewidth}{@{}X r r r@{}}
+\toprule
+Relative metric & SiC MOS & HV JFET & LV Si MOS\\
+\midrule
+Worst terminal-current closure over the pulse & $3.39\times10^{-11}$ & $3.84\times10^{-8}$ & $1.03\times10^{-7}$\\
+Largest row-integrated drain-current error at 4\us{} & $2.49\times10^{-11}$ & $3.90\times10^{-11}$ & $6.21\times10^{-11}$\\
+Integrated Gauss-law error at 4\us{} & $3.54\times10^{-13}$ & $1.97\times10^{-9}$ & $3.37\times10^{-15}$\\
+Hot-state Jacobian finite-difference check, best step & $1.56\times10^{-7}$ & $5.60\times10^{-8}$ & $5.14\times10^{-8}$\\
+Thermal enthalpy and boundary work closure & $2.55\times10^{-12}$ & $1.54\times10^{-12}$ & $6.62\times10^{-10}$\\
+\bottomrule
+\end{tabularx}
+\tabnote{Row current is summed on horizontal cross-sections. Gauss error is the difference between total boundary displacement and total cell charge, relative to the larger absolute total. The Jacobian comparison uses centered finite differences over five perturbation sizes along one seeded direction. The largest time-sampled relative cascode KCL residual is $7.55\times10^{-8}$.}
+
+\finding{N1}{The frozen-temperature JFET solution exposes a larger mesh effect.}
+The full-pulse fine mesh changes the JFET peak temperature by $-14.40\Celsius$ at 4\us{}. Its terminal current changes by $-2.37\%$. When solving at the same interpolated base temperature instead, successive electrical refinements change the JFET current by $-4.71\%$ and $-7.38\%$ against the base. The hot-state temperature and spatial-grid changes partly compensate in this comparison.
+
+\begin{tabularx}{\linewidth}{@{}X r r r r@{}}
+\toprule
+Change relative to the base run & MOS $j_D$ & JFET $j_D$ & MOS $J_{\rm win}$ & JFET $J_{\rm win}$\\
+\midrule
+0.10\us{} step, same spatial grid & $+0.55\%$ & $+0.76\%$ & $+0.55\%$ & $+0.75\%$\\
+1.30$\times$ electrical grid, full pulse & $-0.18\%$ & $-2.37\%$ & $-0.18\%$ & $+2.29\%$\\
+1.30$\times$ grid, interpolated base $T$ & $-0.29\%$ & $-4.71\%$ & $-0.29\%$ & $-0.13\%$\\
+1.60$\times$ grid, interpolated base $T$ & $-0.34\%$ & $-7.38\%$ & $-0.34\%$ & $+0.56\%$\\
+\bottomrule
+\end{tabularx}
+\tabnote{The window columns use the exact overlap of each translated rectangular window with the piecewise-constant fields. Refining the electrical grid also refines the matching top part of the heat grid in a full pulse.}
+
+The exact window check evaluates centers at cell-edge offsets plus search-region boundaries. The overlap integral is bilinear between successive breakpoints, so a maximum is attained at a corner of each interval rectangle. The released scan underestimates the base LV maximum by 0.81\% and both SiC windows by at most 0.002\%. The SiC MOS single-cell peak rises from $4.817$ to $5.325\times10^6$\Junit{} in the full-pulse fine mesh ($+10.54\%$) and to $5.888\times10^6$\Junit{} on the finest fixed-$T$ grid ($+22.23\%$). Window or sheet metrics are more stable. An asymptotic error estimate requires further coupled grid and step levels.
+
+\textbf{Implementation details.} The residual combines a diagonal-scaled Poisson equation and dimensionless log flux balances. Report the physical conservation metrics alongside that stopping residual. Face-flux reconstructions of cell-centered $|\mathbf J|$ average the available face fluxes. MOS oxide faces contribute zero carrier current with a normalizing area. Other omitted insulating faces enter neither the sum nor the area, which can affect adjacent-cell plot values. The shared finite-volume fluxes used in conservation are independently checked above.
+
+\newpage
+\section{Revision requirements and reproducibility}\label{sec:release}
+\finding{N2}{IEEE layout and source packages.}
+The attachment is a five-page, US Letter, two-column IEEEtran journal PDF. Its extracted content matches the local LaTeX deliverable. The companion Word files render in six pages with the same two-column structure. The DOCX contains native Office Math. The legacy DOC renders its equations but loses portions of inline mathematics in PDF text extraction. Use the LaTeX PDF for the typeset record and the DOCX for editable review. Add the confirmed byline, affiliations and correspondence details before external submission. The existing acknowledgment identifies ChatGPT and names the sections and activities in which it was used, consistent with the published IEEE disclosure guidance.~\cite{ieeeai}
+
+\begin{tabularx}{\linewidth}{@{}p{.25\linewidth}X@{}}
+\toprule
+Revision item & Evidence needed\\
+\midrule
+Fig.~8 quantitative claim & Provide a documented registration and censoring rule, multiple cuts or area-based metrics, and uncertainty. Get raw reference fields for claims about peak amplitude.\\
+Thermal claim & Include the comparison to Fig.~7, specify the electrical waveform and thermal assumptions, and tie the temperature and power normalizations to the physical device.\\
+JFET and cascode inputs & Add a provenance table for the neck profile, contact positions, die area, and LV transistor. Carry forward the current ranges if these remain free inputs.\\
+Inversion-layer result & Validate carrier statistics and the sheet current closure. Retain the area window and the empirical status of the surface mobility.\\
+Numerical supplement & Reference executable source, the exact input files, profiles and masks, output CSVs, and the grid and time-step settings.\\
+\bottomrule
+\end{tabularx}
+
+\textbf{Evidence bundled with this audit.} The source package includes this LaTeX document, audit plots, the four released solver scripts, three audit scripts, saved endpoint fields, transient tables, and an input hash manifest. The reported perturbation intervals are conditional calculations. The reference SILVACO deck, native field arrays and device-area values are absent from the available comparison inputs. The baseline uses the published operating point and the released assumed geometry. Its agreement is strongest for the location and mechanism of SiC current crowding.
+
+{\footnotesize
+\begin{thebibliography}{9}
+\setlength{\itemsep}{.5pt}
+\setlength{\parsep}{0pt}
+\bibitem{wu} R.~Wu et al., ``Measurement and simulation of short circuit current sharing under parallel connection,'' \emph{Microelectron. Reliab.}, vol.~126, 114271, 2021. \href{https://doi.org/10.1016/j.microrel.2021.114271}{doi:10.1016/j.microrel.2021.114271}. \href{https://wrap.warwick.ac.uk/id/eprint/159318/}{Accepted manuscript}.
+\bibitem{gsponer} A.~Gsponer et al., ``Extraction of electron and hole drift velocities in thin 4H-SiC PIN detectors,'' \emph{Sensors}, vol.~25, 7196, 2025. \href{https://doi.org/10.3390/s25237196}{doi:10.3390/s25237196}.
+\bibitem{wang} Q.~Wang et al., ``Physical insight into the n-channel mobility in 4H-SiC MOSFETs,'' ICSCRM poster, 2026. \href{https://doi.org/10.17863/CAM.135739}{doi:10.17863/CAM.135739}.
+\bibitem{burin} J.~Burin et al., ``TCAD parameters for 4H-SiC,'' 2024. \href{https://arxiv.org/abs/2410.06798}{arXiv:2410.06798}.
+\bibitem{wei} R.~Wei et al., ``Thermal conductivity of 4H-SiC single crystals,'' \emph{J. Appl. Phys.}, vol.~113, 053503, 2013. \href{https://doi.org/10.1063/1.4790134}{doi:10.1063/1.4790134}.
+\bibitem{wachutka} G.~Wachutka, ``Rigorous thermodynamic treatment of heat generation and conduction in semiconductor device modeling,'' \emph{IEEE Trans. CAD Integr. Circuits Syst.}, vol.~9, pp.~1141--1149, 1990. \href{https://doi.org/10.1109/43.62751}{doi:10.1109/43.62751}.
+\bibitem{sg} D.~L. Scharfetter and H.~K. Gummel, ``Large-signal analysis of a silicon Read diode oscillator,'' \emph{IEEE Trans. Electron Devices}, vol.~16, pp.~64--77, 1969. \href{https://doi.org/10.1109/T-ED.1969.16566}{doi:10.1109/T-ED.1969.16566}.
+\bibitem{ieeeai} IEEE, ``Author guidelines for artificial intelligence (AI)-generated text,'' 16 Apr. 2024. \href{https://open.ieee.org/author-guidelines-for-artificial-intelligence-ai-generated-text/}{IEEE guidance}.
+\end{thebibliography}}
+\end{document}

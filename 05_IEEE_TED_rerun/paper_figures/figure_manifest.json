@@ -1,0 +1,78 @@
+{
+  "input_root": "C:\\Users\\User\\AppData\\Local\\Temp\\claude\\b312719b8a0ea29d\\57297c88-f84f-4089-8a6a-5c555ba28d60\\scratchpad\\ted_work",
+  "input_sha256": {
+    "verification\\analysis_readback.json": "2cc428a37f3396a074adc1ae7996982c0e65348f5fad1edfa5122eec66c9c8d4",
+    "data\\mos_dt010\\fields_4us.npz": "c257c755cb63b826f6d2848396690ab4f2e26b0b1f233ce446768937ca5d7c73",
+    "data\\mos_dt010\\thermal_domain_4us.npz": "21083a2295b7ff8497861c275b76024a7b36f873741d285f005629449aa570d1",
+    "data\\mos_dt010\\initial_fields.npz": "387ca072642ae03090ad9ec8d53d7dc7eb54bde4f0fb7e9498de7bf7573bdb39",
+    "data\\mos_dt010\\history.json": "442d03572e88e804fdea83be8a5c4f28b0f0d5096570b85d6279b5b578503929",
+    "data\\jfet_dt010\\fields_4us.npz": "9e647666345b0205663bea86d35b699a4c996797e1a46f255167c45513cad31d",
+    "data\\jfet_dt010\\thermal_domain_4us.npz": "2c4b1909f8c959e94528349704a47dab8e463d779a98744bf4ad5edb9116a7c8",
+    "data\\jfet_dt010\\initial_fields.npz": "044180ca9528f2cf608d2c8286b57248f4334e995e2fa61b091b7b897cbb7329",
+    "data\\jfet_dt010\\history.json": "c3796b6308f58e3746c752d8aaad44b6f594cf400b59c5903d02349e70138b41"
+  },
+  "figure_dimensions_in": {
+    "current_density": [
+      7.16,
+      2.85
+    ],
+    "thermal_history": [
+      7.16,
+      4.15
+    ]
+  },
+  "png_dpi": 600,
+  "current_color_limits_A_cm2": [
+    1,
+    100000
+  ],
+  "temperature_color_limits_K": [
+    300,
+    1300
+  ],
+  "current_rendering": "Saved piecewise-constant triangle |Jn+Jp|; no smoothing",
+  "temperature_rendering": "Saved nodal P1 finite-element field; Gouraud rendering",
+  "map_axes": "Independent x/y display scaling; physical coordinates in micrometers",
+  "current_checks": {
+    "mos": {
+      "minimum_A_cm2": 0.0014506214175430158,
+      "maximum_A_cm2": 5677861.631225806,
+      "triangles_below_color_limit": 4880,
+      "triangles_above_color_limit": 368
+    },
+    "jfet": {
+      "minimum_A_cm2": 0.0001548550202098178,
+      "maximum_A_cm2": 11980.298817800001,
+      "triangles_below_color_limit": 1146,
+      "triangles_above_color_limit": 0
+    }
+  },
+  "thermal_peaks": {
+    "mos": {
+      "maximum_K": 1268.760082807727,
+      "node_x_um": 5.0,
+      "node_y_um": 1.8150498910283084
+    },
+    "jfet": {
+      "maximum_K": 1232.3721475860518,
+      "node_x_um": 1.6,
+      "node_y_um": 7.347609909533533
+    }
+  },
+  "normalizations": {
+    "mos": {
+      "cold_current_A_per_cm": 3.5778384062435986,
+      "current_normalization_source": "verification/analysis_readback.json",
+      "final_normalized_current": 0.24865205678596033,
+      "cold_temperature_K": 300.0,
+      "number_of_saved_time_points_including_cold_start": 45
+    },
+    "jfet": {
+      "cold_current_A_per_cm": 2.671399141968663,
+      "current_normalization_source": "verification/analysis_readback.json",
+      "final_normalized_current": 0.2794911824300793,
+      "cold_temperature_K": 300.0,
+      "number_of_saved_time_points_including_cold_start": 43
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "bernoulli_symmetry_abs_log": 0.0,
+  "uniform_carrier_drift_rel_error": 2.864908310584724e-14,
+  "mos_equilibrium_max_terminal_j_Acm2": 8.97766707946623e-08,
+  "mos_jacobian_directional_rel_inf_error": 1.8982558215659219e-07,
+  "jfet_equilibrium_max_terminal_j_Acm2": 2.85573580575586e-09,
+  "jfet_jacobian_directional_rel_inf_error": 1.577745732989183e-08,
+  "lv_equilibrium_max_terminal_j_Acm2": 3.82507508964156e-08,
+  "lv_jacobian_directional_rel_inf_error": 1.6638803197847637e-08,
+  "mos_thermal_relative_energy_imbalance": 4.103759844161266e-12,
+  "mos_max_time_residual": 9.954703727999004e-10,
+  "mos_max_time_terminal_relative_imbalance": 3.8011917045501275e-11,
+  "mos_final_relative_JE_work_mismatch": 3.834570102487604e-12,
+  "mos_grid_nx_ny": [
+    84,
+    98
+  ],
+  "jfet_thermal_relative_energy_imbalance": 5.6380913176739895e-12,
+  "jfet_max_time_residual": 1.9694823549798457e-10,
+  "jfet_max_time_terminal_relative_imbalance": 2.3934546675050994e-08,
+  "jfet_final_relative_JE_work_mismatch": 1.3063285691054355e-11,
+  "jfet_grid_nx_ny": [
+    74,
+    119
+  ],
+  "lv_thermal_relative_energy_imbalance": 2.8423948263847033e-09,
+  "lv_max_time_residual": 8.599698730904493e-11,
+  "lv_max_time_terminal_relative_imbalance": 7.76280811710749e-08,
+  "lv_final_relative_JE_work_mismatch": 8.871005715068848e-11,
+  "lv_grid_nx_ny": [
+    55,
+    58
+  ],
+  "refinement": 1.3,
+  "step_us": 0.19999999999999998,
+  "area_ratio": 1.0,
+  "channel_doping_cm-3": 3.5e+16,
+  "surface_mobility_scale": 1.0
+}

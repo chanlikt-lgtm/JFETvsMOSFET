@@ -1,0 +1,23 @@
+{
+  "source_title": "Measurement and simulation of short circuit current sharing under parallel connection: SiC MOSFETs and SiC Cascode JFETs",
+  "authors": "R. Wu et al.",
+  "doi": "10.1016/j.microrel.2021.114271",
+  "source_pdf_sha256": "e4e3ec040206ce5e9c59cc8dae112e5ae352a32e59e06e1291da66dd95443214",
+  "target_figure": 8,
+  "target_pdf_page": 6,
+  "published_inputs": {
+    "DC_link_V": 400,
+    "external_gate_V": 20,
+    "snapshot_time_us": 4,
+    "source_drain_doping_cm3": 1e+19,
+    "MOS_channel_length_um": 0.2,
+    "JFET_channel_length_um": 1.2,
+    "MOS_drift_thickness_um": 8,
+    "JFET_drift_thickness_um": 10,
+    "drift_doping_cm3": 1500000000000000.0,
+    "MOS_body_doping_cm3": 2.5e+17,
+    "MOS_oxide_thickness_nm": 50,
+    "JFET_gate_doping_cm3": 1e+19
+  },
+  "scope": "Independent geometry reconstruction; not the original unpublished SILVACO input deck. HV SiC device maps; LV Si MOSFET is an explicitly assumed circuit resistor."
+}

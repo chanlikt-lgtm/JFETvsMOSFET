@@ -1,0 +1,699 @@
+=== PAGE 1
+Measurement and simulation of short circuit current sharing under
+parallel connection
+SiC MOSFETs and SiC Cascode JFETs
+Author(s):
+Wu, R.; Agbo, S. N.; Mendy, S.; Bashar, E.; Jahdi, S.; Gonzalez, Ortiz; Alatise, O.
+Published in:
+Microelectronics Reliability
+DOI:
+10.1016/j.microrel.2021.114271
+Link to publication record on the Bristol Research Portal:
+Access record including PDF (if available)
+Document version
+Peer reviewed version
+Licence (if available)
+CC BY-NC-ND
+This is the accepted author manuscript (AAM). The final published version (version of record) is available
+online via Elsevier at https://doi.org/10.1016/j.microrel.2021.114271. Please refer to any applicable terms of
+use of the publisher.
+Citation for published version (Version of Record):
+Wu, R., Agbo, S. N., Mendy, S., Bashar, E., Jahdi, S., Gonzalez, O., & Alatise, O. (2021). Measurement and
+simulation of short circuit current sharing under parallel connection: SiC MOSFETs and SiC Cascode JFETs.
+Microelectronics Reliability, 126, Article 114271. https://doi.org/10.1016/j.microrel.2021.114271
+University of Bristol – Bristol Research Portal
+Citing this paper
+Guidance on citing material from the Bristol Research Portal is available under ‘Manuscripts and Citations’ in
+the Terms of Use (linked below).
+Terms of Use
+Full Terms of Use for the Bristol Research Portal are available online: https://www.bristol.ac.uk/research-
+enterprise-innovation/research-policy/pure/brp-terms/
+Has this research benefited you?
+Let us know how being able to access and read this research through the Bristol Research Portal has been
+meaningful to you by sharing your story at https://forms.office.com/e/ffL5CZ0fGT
+ Bristol Research Portal Coversheet last updated 16-Oct-2026
+Download date: 06-Dec-2026
+
+=== PAGE 2
+*Corresponding author. O.alatise@warwick.ac.uk 
+Measurement and Simulation of Short Circuit Current Sharing under 
+Parallel Connection: SiC MOSFETs and SiC Cascode JFETs
+R. Wua, S. N. Agboa, S. Mendya, E Bashara, S Jahdib, J Ortiz Gonzaleza and 
+O Alatisea*
+a School of Engineering, University of Warwick, Coventry, UK 
+b Faculty of Engineering, University of Bristol, Bristol, UK
+Abstract 
+        Short-Circuit (SC) current sharing in parallel connected SiC MOSFETs and SiC Cascode JFETs have been 
+investigated using experimental measurements and finite element models. Device parametric variation between 
+parallel devices contributes to uneven current sharing and reduced module robustness against SC events. 
+Experimental measurements show that threshold voltage variation is the most critical parameter in SiC MOSFETs, 
+more so than device switching rate and initial junction temperature. The temperature coefficient of the ON-state 
+and saturation resistance of SiC Cascode JFETs is higher than that of the SiC MOSFETs, hence, the short-circuit 
+energy is lower because the SC current is limited more quickly in the SiC Cascode JFETs compared to SiC 
+MOSFETs. Also, the input silicon MOSFET in the Cascode arrangement ensures better performance regarding 
+VTH mismatch between parallel devices under SC. This is because the threshold voltage variation is less in silicon 
+MOSFETs compared to SiC MOSFETs. Finite element models have been used to explore the differences between 
+SiC MOSFETs and SiC Cascode JFETs under SC conditions and to explain why JFETs are better at supressing 
+SC currents than MOSFETs. 
+1. Introduction
+In high power applications where parallel 
+connected power devices are required for large 
+current conduction capability, current sharing under 
+short-circuit (SC) conditions is critical. Variations in 
+device parameters (threshold voltage, switching rate, 
+thermal impedance and junction temperature) can 
+negatively impact current sharing under SC and 
+therefore reduce module robustness under SCs [1-4]. 
+Non-uniformities caused during the SiC device 
+fabrication process can cause variations in VTH in co-
+fabricated devices. This is less of a problem in silicon 
+MOSFETs because of the better quality gate dielectric 
+interface formed during the thermal oxidation 
+process. Furthermore, differential rates of degradation 
+can cause non-uniformities in device parameters like 
+switching rates (through degrading gate resistance) 
+and junction temperature (through degrading solder 
+joints). For example, the thermal impedance of a 
+power device is known to increase over time due to 
+thermo-mechanical 
+stresses 
+that 
+result 
+from 
+differences in the coefficients of thermal expansion at 
+the chip to packaging interface. SiC Cascode JFETs 
+have silicon MOSFETs as the input device hence they 
+are not affected by Bias Temperature Instability (BTI) 
+in the same way than SiC MOSFETs are [5, 6]. 
+Moreover, the temperature coefficients of the ON-
+state and saturation resistance in JFETs are different 
+from MOSFETs, hence, SC current limitation will 
+occur differently. This paper uses experimental 
+measurements and Finite element simulations to 
+investigate short circuit current sharing in SiC 
+MOSFETs and SiC Cascode JFETs. Section 2 details 
+the experimental set up while section 3 introduces the 
+finite element models. 
+2. Experimental Measurements on Short Circuits 
+in Single Devices
+Fig. 1(a) shows the circuit diagram for the short 
+circuit test set-up while Fig. 1(b) shows the picture. 
+The IGBT module is a 1200 V/1000 A that is used for 
+connecting and disconnecting the DUTs to the DC 
+power supply and DC link. The DUTs are 
+1200 V/20A SiC MOSFETs from ST with datasheet 
+reference SCT20N120 while the SiC Cascode JFETs 
+are 1200 V/ 18.4A devices from United SiC with 
+datasheet reference UJ3C120150K3S.  
+Fig. 2(a) shows the SC currents for the SiC Cascode 
+JFET at different DC link voltage VDC while Fig. 2(b) 
+shows similar measurements for the SiC MOSFET. 
+These SC measurements are done with reduced VDS
+and over a longer duration. Fig. 2(c) compares the 
+normalized SC currents for both technologies, Fig. 
+2(d) compares the drain-source voltages during the 
+short circuit while Fig. 2(e) compares the gate-source 
+
+=== PAGE 3
+voltages. All the measurements have been performed 
+on single devices.  
+(a) 
+(b) 
+Fig. 1 (a) Experimental test-rig circuit diagram for short 
+circuit measurements (b) Experimental test-rig Picture 
+It can be seen from Fig. 2 that the SC current is 
+limited more quickly in the SiC Cascode compared to 
+the SiC MOSFET. Also, the peak SC current is higher 
+in the SiC MOSFET than in the Cascode JFET 
+although both devices have similar ON-state 
+resistances. Short circuit currents are limited by the 
+positive temperature coefficient of the ON-state 
+resistance due to joule-heating. 
+(a) 
+(b) 
+(c) 
+(d) 
+(e) 
+Fig. 2 Short circuit characteristics at different VDC
+(a) 1200 V SiC Cascode JFET (b) 1200 V SiC MOSFET; 
+(c) Normalised SC transient for both technologies (d) 
+Short Circuit Drain Voltage waveforms (e) Short Circuit 
+Gate-source voltage 
+The reason for the different SC characteristics is 
+down to the different temperature coefficients of the 
+
+=== PAGE 4
+ON-state and saturation resistances of both devices. 
+Comparing the temperature dependencies of the 
+output/transfer characteristics on the datasheets, it is 
+clear that the SiC Cascode JFET is more temperature 
+sensitive than the SiC MOSFET. The drain current 
+equation for MOSFETs and JFETs are given below as 
+equations (1) and (2) respectively, where β is the 
+MOSFET gain factor, VG is the gate source voltage, 
+VTH is the MOSFET threshold voltage, iDSS is JFET 
+saturation drain current at VG = 0 V and VP is the 
+pinch-off voltage of the JFET.݅
+஽ௌ=
+ఉ
+ଶ(ܸீ
+−்ܸ
+ு)ଶ  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+(1) ݅
+஽ௌ=݅
+஽ௌௌቀ1 −
+௏ಸ
+௏ುቁ
+ଶ
+  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+(2) 
+The temperature coefficents of the drain currents in 
+both devices can be written as shown below as (3) for 
+MOSFETs and (4) for JFETs 
+ௗ௜ವೄ
+ௗ்
+=
+(௏ಸି௏೅ಹ)మ
+ଶ
+ௗఉ
+ௗ்−ߚ(ܸீ
+−்ܸ
+ு) ௗ௏೅ಹ
+ௗ்
+   
+    (3) 
+ௗ௜ವೄ
+ௗ்
+= 2݅஽ௌௌቀ1 −
+௏ಸ
+௏ುቁ൬
+௏ಸ
+௏ು
+మ൰
+ௗ௏ು
+ௗ்
++ ቀ1 −
+௏ಸ
+௏ುቁ
+ଶௗ௜ವೄೄ
+ௗ்
+ (4) 
+In SiC MOSFETs, the negative temperature 
+coefficient of VTH (dVTH/dT) causes the SC current to 
+increase with temperature because of increasing 
+carrier generation from temperature-induced bandgap 
+narrowing. In this case, the Fermi level moves closer 
+to the conduction band meaning the carrier 
+concentration is increased with temperature. Also, 
+interface trapped charges can become dislodged at 
+higher temperatures. However, in MOSFETs the 
+negative temperature coefficient of the electron 
+effective mobility (reflected in dβ/dT) causes the SC 
+current to reduce with temperature. The point where 
+the 2 temperature coefficients are equal is referred to 
+as the zero-temperature coefficent (ZTC) point i.e. the 
+drain current is temperature invariant. This is for the 
+condition when equation 3 is equal to zero. Since the 
+ZTC point occurs at a gate voltage VGS that is usually 
+lower than the rated VGS, devices under SC at rated 
+conditions have a SC current that always decreases as 
+the junction temperature rises. In SiC Cascode JFETs, 
+the negative temperature coefficient of the pinch-OFF 
+voltage (dVP/dT) causes the drain current to increase 
+with temperature while the negative temperature 
+coefficient of IDSS (dIDSS/dT) causes the drain current 
+to decrease with temperature. It is beneficial for 
+power devices to have SC currents with high negative 
+temperature coefficients since the SC current will be 
+strongly limited thereby preventing device failure 
+under SCs. 
+ 
+Since the SiC MOSFET and SiC Cascode JFET 
+have similar transient thermal impedances, it follows 
+that the JFET will have a lower junction temperature 
+since it clearly dissipates less short circuit energy. 
+This is due to the fact that the saturation resistance in 
+the JFET is more temperature sensitive than that of the 
+SiC MOSFET, hence the short circuit current is 
+limited more quickly. 
+ 
+Fig. 3 shows that increasing the gate voltage 
+increases the peak SC. Fig. 3 also shows the tail 
+current evident in SC failures in SiC MOSFETs. In 
+the literature, this tail current has been attributed to 
+the leakage current of the body/drift PN junction [7] 
+and reduced VTH as a result of the high temperatures 
+caused by the SC [8]. SiC MOSFETs are also known 
+to have gate oxide failures during SCs [9, 10]. This is 
+due to the high current densities and temperatures that 
+occur adjacent to the gate oxide during SC events, 
+coupled with the less reliable oxide/semiconductor 
+interface 
+in 
+SiC 
+MOSFETs. 
+Subsequent 
+measurements on the SiC MOSFET showed 
+significantly reduced gate impedance, thereby 
+implying gate damage in agreement with other studies 
+of SiC MOSFET failure during SC [10, 11]. 
+Fig. 3. Measured Short circuit current for 1200 V/20A SiC 
+MOSFETs showing tail current indicating device failure
+3. Experimental Measurements on Short Circuits 
+in Parallel Devices 
+ 
+Parallel connected SiC MOSFETs have been 
+tested under SC conditions. The devices have a 25% 
+variation in VTH. The results are shown in Fig. 4 with 
+the device with the lower VTH conducting a higher SC 
+current compared to the device with the higher VTH.
+Fig. 4. Measured Short circuit current for parallel 
+1200 V/20A SiC MOSFETs with 25% difference in VTH 
+
+=== PAGE 5
+It is important to mention that VTH imbalance is a 
+challenge in SiC MOSFETs because of the higher 
+variability due to varying fixed oxide and interface 
+trapped charge as well as incomplete p-dopant 
+activation following post-implantation anneal [12]. 
+Furthermore, even when VTH variability is reduced 
+when designing power modules by selecting devices 
+with the same VTH, variation in VTH drift [13] over the 
+lifetime of the module can become a problem. VTH
+drift due to BTI is a challenge in SiC MOSFETs, 
+whereas SiC Cascode JFETs do not have this problem 
+since the input device is a low voltage silicon 
+MOSFET and the VTH in silicon MOSFETs is stable 
+with low variability [14]. 
+ 
+In JFETs, the pinch-OFF voltage depends on the 
+PN-junction built in voltage, the drift layer doping and 
+the cell pitch. These parameters are better controlled 
+in a silicon fabrication process flow, opposed to the 
+case of SiC MOSFETs, where fixed oxide and 
+interface charges in SiC MOSFETs play a key role on 
+the VTH of the device [15]. In other words, since the 
+occurrence of fixed oxide charge in SiC MOSFET 
+gate dielectrics is highly probabilistic, there can be a 
+greater spread/mismatch in VTH in SiC MOSFETs 
+compared to pinch-OFF voltages in JFETs. 
+ 
+To investigate the role of temperature imbalance, 
+measurements have been performed on parallel SiC 
+MOSFETs with different case temperature TC (25°C 
+vs 50 °C) and (25°C vs 150°C). The results are shown 
+in Fig. 5 for the SiC MOSFETs and Fig. 6 for the SiC 
+Cascode JFETs. The results in both cases show that 
+the device with the higher initial case temperatures 
+conducts a lower SC current.  
+(a) 
+(b) 
+Fig. 5. Measured SC current for parallel 1200 V/20A SiC 
+MOSFETs: (a) 100% and (b) 500% difference in TC 
+ 
+The difference in the SC currents for a 100% 
+difference in case temperature is marginal whereas the 
+difference in SC current for a 500% difference in case 
+is more apparent. Hence, it can be concluded from 
+Fig. 5 and 6 that variation in the initial junction 
+temperatures between parallel devices is not a 
+significant factor in determining SC current sharing, 
+opposed to the case of unclamped inductive switching 
+where the difference in temperature in parallel devices 
+plays 
+a 
+fundamental 
+role 
+in 
+avalanche 
+ruggedness [16]. 
+(a) 
+(b) 
+Fig. 6. Measured SC current for parallel 1200 V/20A SiC 
+Cascode JFETs: (a) 100% and (b) 500% difference in TC 
+4. Finite Element Simulations of Short Circuits
+Finite Element (FE) simulations of SiC Cascode 
+JFETs and SiC MOSFETs under short circuit 
+conditions have been performed using SILVACO. 
+The objective of the simulation is to understand the 
+internal current density distribution in the devices as 
+well the internal temperature distribution, which 
+cannot be determined during the experiments. The 
+simulation parameters are shown in Table 1. These 
+parameters were selected for obtaining a 1200 V SiC 
+MOSFET and a 1200 V SiC JFET.  
+The junction-to-case thermal resistance of the 
+simulated device has been optimized to be the same 
+order of magnitude as what is specified on the 
+datasheet. The simulations will also be used to 
+understand why SiC Cascode JFETs are better at 
+suppressing SC currents than SiC MOSFETs. 
+Table 1. Simulation parameters for the SiC devices 
+Parameter 
+MOSFET 
+JFET 
+Source doping (cm-3) 
+1x1019
+1x1019
+Channel Length (µm) 
+0.2 
+1.2 
+Drift layer thickness (µm) 
+8.0 
+10.0 
+Drift layer doping (cm-3) 
+1.5x1015
+1.5x1015
+Drain doping (cm-3) 
+1x1019
+1x1019
+P-body doping (cm-3) 
+2.5x1017
+- 
+Oxide thickness (nm) 
+50 
+- 
+JFET gate doping (cm-3) 
+- 
+1x1019
+
+=== PAGE 6
+Fig. 7 shows the simulated SC characteristics for 
+the SiC MOSFET and Cascode JFET, for a DC link 
+voltage of 400 V and a SC duration of 4 µs. The gate-
+source voltage used was 20 V. The simulations also 
+show that the JFET is more effective in suppressing 
+the SC current than the MOSFET and that this results 
+in lower thermal stress since both devices have similar 
+junction-to-case thermal impedances. 
+Fig. 7 FE simulation of Short Circuit current and junction 
+temperature of the SiC MOSFET and Cascode JFET 
+The agrees with the experimental characteristics 
+shown in Fig. 2. The temperatures plotted in Fig. 7 
+correspond to the hot-spot within the devices and not 
+the average temperatures, hence these temperatures 
+are much higher than what will be deduced from a 
+compact model like SPICE. The simulations also 
+show that the junction temperatures in the SiC 
+Cascode JFET are smaller than those of the SiC 
+MOSFET. 
+Fig. 8 shows the finite element simulation 2D log 
+current density and 2D temperature contour plots for 
+the SiC MOSFET and the SiC Cascode JFET. Fig. 
+8(a) shows the 2D current density plot for the SiC 
+MOSFET and Fig. 8(b) shows the same for the SiC 
+Cascode JFET. Fig. 8 shows that for the SiC 
+MOSFET, the highest current densities during the SC 
+occur adjacent to the drain end of the gate oxide 
+interface. In the case of the SiC Cascode JFET, the 
+highest current densities occur midway between the 
+JFET gates. The differences in the current density 
+distributions account for why the SiC Cascode JFET 
+is more effective in supressing SC currents.  
+The magnitude of the negative temperature 
+coefficient of the SiC MOSFET appears to be less 
+than that of the SiC Cascode JFET due to the more 
+effective mobility reduction resulting from thermally 
+induced phonon scattering in JFETs. Comparing the 
+datasheets of both devices, the ON-state resistance for 
+the SiC MOSFET is 169 mΩ at 25 °C and 189 mΩ at 
+150 °C. For the Cascode JFET, it is 150 mΩ at 25 °C 
+and 285 mΩ at 150 °C. Hence, the ON-state and 
+saturation resistances are more temperature dependent 
+in JFETs than in MOSFETs. The improved SC 
+performance of SiC JFETs has been evaluated in [17]. 
+SiC Cascode JFETs are capable of higher switching 
+rates compared to SiC MOSFETs [18] (due to reduced 
+parasitic capacitances) while maintaining similar ON-
+state resistances for similar current ratings. This 
+means JFETs are designed with lower specific 
+ON-state resistances taking advantage of the simpler 
+JFET design since MOS gates are not present. The 
+improved SC performance in JFETs may be attributed 
+to the fact that the drift resistance (with its positive 
+temperature coefficient) dominates the total resistance 
+whereas in MOSFETs, the channel resistance (with its 
+negative temperature coefficient) is a more significant 
+proportion of the total ON-state/SC resistance. Since 
+effective mobility is more effectively temperature 
+limited in the bulk than in the channel, JFETs are 
+more effective in supressing SC currents. 
+(a) 
+(b) 
+Fig. 8 2D log current density plots taken 4 µs into the 
+Short circuit for (a) SiC MOSFET (b) SiC Cascode JFET 
+In [19], repetitive short circuit tests were 
+performed in SiC MOSFETs and Cascode JFETs. The 
+results showed reduced peak SC current in the 
+MOSFET with increasing number of cycles and this 
+was attributed to increased VTH due to BTI and/or 
+reduced effective VGS due to increased gate leakage. 
+No such reduction on peak SC current was observed 
+for the Cascode JFET. 
+
+=== PAGE 7
+2D temperature distribution plots are shown in 
+Fig. 9(a) for the SiC MOSFET and Fig. 9(b) for the 
+Cascode JFET. Unsurprisingly, the thermal hot-spots 
+coincide with the regions of highest current density 
+for both devices. 
+(a) 
+(b) 
+Fig. 9 2D temperature distribution plots taken at 4µs into 
+the Short circuit pulse for the (a) SiC MOSFET and (b). 
+SiC Cascode JFET 
+Finite element simulations of parallel connected 
+SiC MOSFETs and Cascode JFETs were performed 
+(with different junction temperatures and different 
+threshold voltages) to investigate the current sharing 
+under non-ideal conditions. In the case of unequal 
+initial junction temperatures, the results are shown in 
+Fig. 10(a) for the SiC MOSFET and Fig. 10(b) for the 
+SiC Cascode JFET. 
+For both devices, the device with the higher initial 
+junction temperature undergoes a smaller junction 
+temperature excursion due to the higher short circuit 
+resistance (and therefore lower peak short circuit 
+current). The higher temperature coefficient of the 
+Cascode JFET short circuit resistance means that the 
+junction temperature difference between the 2 devices 
+narrows more quickly compared to the SiC MOSFET. 
+Hence, temperature difference between parallel 
+devices undergoing short circuits is inherently self-
+regulating since the device with the higher initial 
+junction 
+temperature 
+experiences 
+a 
+smaller 
+temperature transient, as well as a reduced short-
+circuit current. In the case of parallel devices with 
+different threshold voltages, the simulation showed 
+wider temperature hot-spots in the device with the 
+lower VTH compared to the device with the higher VTH. 
+Fig. 11 shows simulation results for parallel 
+connected SiC MOSFETs with different VTH (3.14 V 
+vs 4.76 V). The thermal plots are taken 4µs into the 
+short circuit and it shows a wider area of the thermal 
+hot-spot for the device with the lower VTH. 
+(a) 
+(b) 
+Fig. 10 Simulated Short circuit current and hot-spot 
+temperature for parallel connected devices with different 
+junction temperatures for (a) SiC MOSFET (b). SiC 
+Cascode JFET 
+Fig. 11. Simulated 2D temperature distribution plots for 
+parallel connected SiC MOSFETs with different VTH taken 
+at 4µs into the short circuit. 
+
+=== PAGE 8
+4. Conclusions 
+Using experimental measurements and finite 
+element simulations this paper has investigated the 
+short-circuit performance of SiC MOSFETs and 
+cascode 
+JFETs 
+in 
+parallel 
+connection. 
+The 
+preliminary results show that temperature difference 
+in parallel devices is not a significant factor in short-
+circuit robustness since the dynamics between short 
+circuit current and initial junction temperature is self-
+limiting i.e. the device with the higher initial junction 
+temperature takes a reduced peak short circuit current.
+However, differences in threshold voltage between 
+parallel connected SiC MOSFETs does impact overall 
+short circuit robustness since the device with the 
+lower threshold voltage takes a higher peak short 
+circuit current. This is less of a problem in SiC 
+Cascode JFETs since VTH variability is less of a 
+problem in the low voltage silicon MOSFET driving 
+the high voltage SiC JFET. Finite elements 
+simulations show the clear differences in current 
+distribution and peak internal chip temperature in 
+parallel SiC MOSFETs with different VTH. The finite 
+element simulations also show that the higher positive 
+temperature coefficient of the saturation resistance 
+limits the SC energy in SiC cascode JFETs.
+Acknowledgements 
+This work was supported by EPSRC through the 
+grant reference EP/R004366/1. 
+References
+[1] 
+ F. Boige, A. Fayyaz, A. Castellazzi, F. Richardeau, and S. 
+Vinnac, "Short-circuit robustness of parallel SiC MOSFETs 
+and fail-safe mode strategy," in 21st European Conference 
+on Power Electronics and Applications (EPE '19 ECCE 
+Europe), 3-5 Sept. 2019 2019, pp. P.1-P.10, doi: 
+10.23919/EPE.2019.8914891.  
+[2] 
+J. Ke, Z. Zhao, Q. Zou, J. Peng, Z. Chen, and X. Cui, "Device 
+Screening Strategy for Balancing Short-Circuit Behavior of 
+Paralleling Silicon Carbide MOSFETs," IEEE Transactions 
+on Device and Materials Reliability, vol. 19, no. 4, pp. 757-
+765, 2019, doi: 10.1109/TDMR.2019.2949449. 
+[3] 
+ M. Okawa, R. Aiba, T. Kanamori, H. Yano, N. Iwamuro, 
+and S. Harada, "Experimental and Numerical Investigations 
+of Short-Circuit Failure Mechanisms for State-of-the-Art 
+1.2kV SiC Trench MOSFETs," in 31st International 
+Symposium on Power Semiconductor Devices and ICs 
+(ISPSD), 
+19-23 
+May 
+2019, 
+pp. 
+167-170, 
+doi: 
+10.1109/ISPSD.2019.8757617.  
+[4] 
+ Q. Zou, J. Ke, J. Peng, and Z. Zhao, "Effect of Parasitic 
+Inductance Mismatch on Short-Circuit Characterization of 
+Paralleled SiC MOSFETs," in 4th IEEE Workshop on the 
+Electronic Grid (eGRID), 11-14 Nov. 2019, pp. 1-8, doi: 
+10.1109/eGRID48402.2019.9092772.  
+[5] 
+ D. Peters, T. Aichinger, T. Basler, G. Rescher, K. 
+Puschkarsky, and H. Reisinger, "Investigation of threshold 
+voltage stability of SiC MOSFETs," in IEEE 30th 
+International Symposium on Power Semiconductor Devices 
+and ICs (ISPSD), 13-17 May 2018, pp. 40-43, doi: 
+10.1109/ISPSD.2018.8393597.  
+[6] 
+J. A. O. González and O. Alatise, "A Novel Non-Intrusive 
+Technique for BTI Characterization in SiC mosfets," IEEE 
+Transactions on Power Electronics, vol. 34, no. 6, pp. 5737-
+5747, 2019, doi: 10.1109/TPEL.2018.2870067. 
+[7] 
+G. Romano et al., "A Comprehensive Study of Short-Circuit 
+Ruggedness of Silicon Carbide Power MOSFETs," IEEE 
+Journal of Emerging and Selected Topics in Power 
+Electronics, vol. 4, no. 3, pp. 978-987, 2016, doi: 
+10.1109/JESTPE.2016.2563220. 
+[8] 
+ S. Sundaresan, V. Mulpuri, J. Park, and R. Singh, 
+"Reliability and Robustness Performance of 1200 V SiC 
+DMOSFETs," in IEEE International Reliability Physics 
+Symposium (IRPS), 28 April-30 May 2020, pp. 1-4, doi: 
+10.1109/IRPS45951.2020.9128225.  
+[9] 
+P. D. Reigosa, F. Iannuzzo, and L. Ceccarelli, "Effect of 
+short-circuit stress on the degradation of the SiO2 dielectric 
+in SiC power MOSFETs," Microelectronics Reliability, vol. 
+88-90, 
+pp. 
+577-583, 
+2018, 
+doi: 
+https://doi.org/10.1016/j.microrel.2018.07.144. 
+[10] J. Liu, G. Zhang, B. Wang, W. Li, and J. Wang, "Gate Failure 
+Physics of SiC MOSFETs Under Short-Circuit Stress," IEEE 
+Electron Device Letters, vol. 41, no. 1, pp. 103-106, 2020, 
+doi: 10.1109/LED.2019.2953235. 
+[11] P. D. Reigosa, F. Iannuzzo, H. Luo, and F. Blaabjerg, "A 
+Short-Circuit Safe Operation Area Identification Criterion 
+for SiC MOSFET Power Modules," IEEE Transactions on 
+Industry Applications, vol. 53, no. 3, pp. 2880-2887, 2017, 
+doi: 10.1109/TIA.2016.2628895. 
+[12] M. Lades, W. Kaindl, N. Kaminski, E. Niemann, and G. 
+Wachutka, "Dynamics of incomplete ionized dopants and 
+their impact on 4H/6H-SiC devices," IEEE Transactions on 
+Electron Devices, vol. 46, no. 3, pp. 598-604, 1999, doi: 
+10.1109/16.748884. 
+[13] T. Aichinger, G. Rescher, and G. Pobegen, "Threshold 
+voltage peculiarities and bias temperature instabilities of SiC 
+MOSFETs," Microelectronics Reliability, vol. 80, pp. 68-78, 
+2018, doi: https://doi.org/10.1016/j.microrel.2017.11.020. 
+[14]  J. Berens et al., "Similarities and Differences of BTI in SiC 
+and Si Power MOSFETs," in IEEE International Reliability 
+Physics Symposium (IRPS), 28 April-30 May 2020, pp. 1-7, 
+doi: 10.1109/IRPS45951.2020.9129259.  
+[15]  M. Gurfinkel et al., "Characterization of interface and bulk 
+oxide traps in SiC MOSFETs with epitaxialy grown and 
+implanted channels," in IEEE International Integrated 
+Reliability Workshop Final Report, 15-18 Oct. 2007, pp. 
+111-113, doi: 10.1109/IRWS.2007.4469233.  
+[16] J. Hu, O. Alatise, J. A. O. González, R. Bonyadi, L. Ran, and 
+P. 
+A. 
+Mawby, 
+"The 
+Effect 
+of 
+Electrothermal 
+Nonuniformities on Parallel Connected SiC Power Devices 
+Under Unclamped and Clamped Inductive Switching," IEEE 
+Transactions on Power Electronics, vol. 31, no. 6, pp. 4526-
+4535, 2016, doi: 10.1109/TPEL.2015.2477831. 
+[17]  X. Huang, G. Wang, Y. Li, A. Q. Huang, and B. J. Baliga, 
+"Short-circuit capability of 1200V SiC MOSFET and JFET 
+for fault protection," in Twenty-Eighth Annual IEEE Applied 
+Power Electronics Conference and Exposition (APEC), 17-
+21 
+March 
+2013, 
+pp. 
+197-200, 
+doi: 
+10.1109/APEC.2013.6520207.  
+[18] J. O. Gonzalez, R. Wu, S. Jahdi, and O. Alatise, 
+"Performance and Reliability Review of 650 V and 900 V 
+Silicon and SiC Devices: MOSFETs, Cascode JFETs and 
+IGBTs," IEEE Transactions on Industrial Electronics, vol. 
+67, 
+no. 
+9, 
+pp. 
+7375-7385, 
+2020, 
+doi: 
+10.1109/TIE.2019.2945299. 
+[19] D. Marroqui, A. Garrigos, J. M. Blanes, R. Gutierrez, E. 
+Maset, and F. Iannuzzo, "SiC MOSFET vs SiC/Si Cascode 
+short circuit robustness benchmark," Microelectronics 
+Reliability, 
+vol. 
+100-101, 
+p. 
+113429, 
+2019, 
+doi: 
+https://doi.org/10.1016/j.microrel.2019.113429. 
